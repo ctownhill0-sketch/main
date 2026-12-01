@@ -16,6 +16,7 @@ import {
   buildScenario,
   buildEntityCandidates,
 } from "./intelligence.mjs";
+import { projectRunToNexus } from "./nexus-projection.mjs";
 import { compareDocumentVersions } from "./document-intelligence.mjs";
 import {
   runDeterministicWorkflow,
@@ -509,6 +510,10 @@ export function resolveEntities(db, ctx, invId, input) {
 }
 export function financialAnalysis(db, ctx, invId, runId) {
   return buildFinancialAnalysis(exportRun(db, ctx, invId, runId));
+}
+/** Shared Nexus graph of a stored run (optionally as of an effective date); exportRun rechecks current access. */
+export function nexusGraph(db, ctx, invId, runId, { asOf } = {}) {
+  return projectRunToNexus(exportRun(db, ctx, invId, runId), asOf ? { asOf } : {});
 }
 /** Reconstruction of a stored run at each of its effective dates; exportRun rechecks current access. */
 export function reportingDateHistory(db, ctx, invId, runId) {

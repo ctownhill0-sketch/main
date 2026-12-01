@@ -1,3 +1,11 @@
+# Shared Nexus core — 1 December 2026
+
+The ontology now has shared code: [`nexus/ontology.mjs`](../nexus/README.md) (`nexus.core/1`, graph format `nexus.graph/1`). It owns the `nexus.private-credit/1` profile identifier that Atlas re-exports as `ONTOLOGY_VERSION`, with the value and hashes unchanged. It declares 11 node kinds and 12 typed edges drawn from the concept table below. IDs are tenant-scoped and stable, and identities are never merged. Effective-dated validity supports `graphAsOf` reconstruction.
+
+Atlas integration is read-only. `atlas/src/nexus-projection.mjs` turns one exactly reproduced run into a sealed graph. In that graph, representations `represent` reviewed positions until a reviewed amendment's effective date, and entities stay `supplied-unverified`. Each representation reaches its passage, version and document, and the run carries each record's treatment. The graph must reconcile to the run's counted-once total. Tests show that its as-of reconstruction agrees with the engine's reporting-date history. Concepts in the table that are not node kinds (commitment, guarantee, collateral, ownership, unresolved issue, exported report, audit event) remain extension points.
+
+---
+
 # Current model extension — Atlas Phase II, 28 November 2026
 
 The [Phase II investigation slice](atlas-phase2/OWNER_DIRECTIVE.md) extends `nexus.private-credit/1` without replacing its core outstanding-principal rule or introducing a universal financial ontology. Final test/browser totals and implementation status belong to [the phase report](atlas-phase2/IMPLEMENTATION.md), now verified locally. Public Bramvox, Splendrel and Strata illustrations remain separate from the synthetic application corpus.

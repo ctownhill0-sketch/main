@@ -9,7 +9,7 @@ import {fileURLToPath} from 'node:url';
 
 const project=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const args=process.argv.slice(2);
-const files=args.some(a=>!a.startsWith('-'))?[]:['tests/*.test.mjs'];
+const files=args.some(a=>!a.startsWith('-'))?[]:['tests/*.test.mjs','nexus/test/*.test.mjs'];
 
 let server,origin=process.env.STONEWARD_TEST_ORIGIN;
 if(!origin){

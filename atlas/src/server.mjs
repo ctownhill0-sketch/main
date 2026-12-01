@@ -37,6 +37,7 @@ import {
   resolveEntities,
   financialAnalysis,
   reportingDateHistory,
+  nexusGraph,
   createScenario,
   getScenario,
   compareVersions,
@@ -322,6 +323,14 @@ export async function createAtlasServer({
           res,
           200,
           financialAnalysis(domain, ctx, invId, tail.split("/")[1]),
+        );
+      else if (req.method === "GET" && /^runs\/[^/]+\/nexus$/.test(tail))
+        return json(
+          res,
+          200,
+          nexusGraph(domain, ctx, invId, tail.split("/")[1], {
+            asOf: url.searchParams.get("asOf") || undefined,
+          }),
         );
       else if (req.method === "GET" && /^runs\/[^/]+\/history$/.test(tail))
         return json(

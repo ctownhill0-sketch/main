@@ -1,6 +1,8 @@
 /** Nexus v1 funded-principal engine. No website fixture, AI, FX, netting or name-based deduplication. */
 import { createHash } from "node:crypto";
-export const ONTOLOGY_VERSION = "nexus.private-credit/1";
+// The ontology identity is owned by the shared Nexus core; the value (and every result hash) is unchanged.
+export { PRIVATE_CREDIT_PROFILE as ONTOLOGY_VERSION } from "../../nexus/ontology.mjs";
+import { PRIVATE_CREDIT_PROFILE as ONTOLOGY_VERSION } from "../../nexus/ontology.mjs";
 export const ENGINE_VERSION = "atlas.funded-principal/1.0.0";
 export class DomainError extends Error {
   constructor(code, message, details = []) {

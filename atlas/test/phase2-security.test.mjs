@@ -473,6 +473,7 @@ test("Phase II current document and membership revocation denies every saved or 
       "/entity-candidates",
       `/runs/${m.run.id}/analysis`,
       `/runs/${m.run.id}/history`,
+      `/runs/${m.run.id}/nexus`,
       `/workflows/${m.job.id}`,
       `/scenarios/${m.scenario.id}`,
       `/bundles/${m.bundle.id}`,
@@ -482,6 +483,10 @@ test("Phase II current document and membership revocation denies every saved or 
     const history = (await member.c.call(`${x.at}/runs/${m.run.id}/history`)).value;
     assert.equal(history.finalMatchesRun, true);
     assert.equal(history.baseResultHash, m.run.resultHash);
+    const nexus = (await member.c.call(`${x.at}/runs/${m.run.id}/nexus`)).value;
+    assert.equal(nexus.reconciles, true);
+    assert.equal(nexus.graph.tenantId, owner.tenantId);
+    await member.c.call(`${x.at}/runs/${m.run.id}/nexus?asOf=not-a-date`, { expected: 422 });
     const postTails = [
       ["/workflows", { role: "risk" }],
       [`/runs/${m.run.id}/scenarios`, assumption(m.run)],
