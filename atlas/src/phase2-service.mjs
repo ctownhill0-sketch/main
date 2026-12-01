@@ -12,6 +12,7 @@ import { snapshot, exportRun, getPassage } from "./service.mjs";
 import { canonical, sha256, fail } from "./domain.mjs";
 import {
   buildFinancialAnalysis,
+  buildReportingDateHistory,
   buildScenario,
   buildEntityCandidates,
 } from "./intelligence.mjs";
@@ -508,6 +509,10 @@ export function resolveEntities(db, ctx, invId, input) {
 }
 export function financialAnalysis(db, ctx, invId, runId) {
   return buildFinancialAnalysis(exportRun(db, ctx, invId, runId));
+}
+/** Reconstruction of a stored run at each of its effective dates; exportRun rechecks current access. */
+export function reportingDateHistory(db, ctx, invId, runId) {
+  return buildReportingDateHistory(exportRun(db, ctx, invId, runId));
 }
 export function createScenario(db, ctx, invId, runId, input) {
   return transaction(db, () => {

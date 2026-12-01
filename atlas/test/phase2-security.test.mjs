@@ -472,12 +472,16 @@ test("Phase II current document and membership revocation denies every saved or 
       "/command",
       "/entity-candidates",
       `/runs/${m.run.id}/analysis`,
+      `/runs/${m.run.id}/history`,
       `/workflows/${m.job.id}`,
       `/scenarios/${m.scenario.id}`,
       `/bundles/${m.bundle.id}`,
       `/documents/${x.upload.documentId}/compare?before=${x.upload.versionId}&after=${x.upload.versionId}`,
     ];
     for (const tail of getTails) await member.c.call(x.at + tail);
+    const history = (await member.c.call(`${x.at}/runs/${m.run.id}/history`)).value;
+    assert.equal(history.finalMatchesRun, true);
+    assert.equal(history.baseResultHash, m.run.resultHash);
     const postTails = [
       ["/workflows", { role: "risk" }],
       [`/runs/${m.run.id}/scenarios`, assumption(m.run)],

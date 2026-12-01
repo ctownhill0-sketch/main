@@ -46,3 +46,12 @@ Observed on 28 November 2026:
 The thirty tests include those thirteen case checks and additional analysis lineage/group reconciliation, exact ratio rounding, zero denominators, values beyond JavaScript's safe integer range, missing/conflicting facilities, report integrity, assumption boundaries, immutable source/review history, scenario reproduction and conservative entity suggestions. Dataset cases overlap those test counts; they are not additional independent thirty-plus-thirteen checks.
 
 Current limits remain single-holder, one currency per run, synthetic local evidence, funded principal only, explicit manual identities, no fund-asset denominator, no external model execution, and no external verification or production readiness claim.
+
+## Reporting-date history — `atlas.reporting-date-history/1.0.0` (1 December 2026)
+
+`GET /api/tenants/:tenant/investigations/:investigation/runs/:run/history` reconstructs a stored, exactly reproduced run at each distinct effective date of the selected holder's records, up to the run's own as-of date. It uses the same access check as `/analysis`.
+
+- Each point is a complete `calculateExposure` over the **stored** input, with only `asOf` changed. Future-effective exclusion and reviewed supersession apply unchanged. Nothing is interpolated, carried forward or read from today's reviews.
+- A date whose inputs do not calculate (for example, positions over-allocated before a reviewed amendment) is reported as `blocked` with the engine's error code. It is never zero, and no change is claimed against it.
+- `changes` lists the records whose treatment differs from the previous calculated point. `finalMatchesRun` confirms that the last point equals the run.
+- The output is read-only and hashed (`historyHash`), and the run is not mutated. Hand-computed fixtures: `atlas/test/intelligence.test.mjs`. Jan 31,500 → Mar 42,000 (+10,500) → Jun amendment 40,500 (−1,500).

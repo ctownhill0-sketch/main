@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { calculateExposure, DomainError, moneyMinor, canonical, sha256 } from "../src/domain.mjs";
-import { buildFinancialAnalysis, buildScenario, buildEntityCandidates } from "../src/intelligence.mjs";
+import { buildFinancialAnalysis, buildScenario, buildEntityCandidates, buildReportingDateHistory } from "../src/intelligence.mjs";
 import { evaluateFinancialDataset, materializeEvaluationCase } from "../src/evaluate.mjs";
 
 const dataset = JSON.parse(readFileSync(new URL("../fixtures/phase2-financial-evaluation.json", import.meta.url), "utf8"));
@@ -257,4 +257,73 @@ test("entity candidate IDs bind source identifiers and evidence inspection remai
   assert.equal("obligationId" in first, false);
   for (const entities of [null, [entity("a", "elm"), entity("a", "ELM")], [entity("a", " ELM")]])
     assert.throws(() => buildEntityCandidates(entities), DomainError);
+});
+
+// Reporting-date history. Expected values are hand-computed from the source text:
+// Jan 84000 x .375 = 31500; Mar adds Cedar 84000 x .125 = 10500 -> 42000;
+// Jun amendment 80000 x .375 = 30000 replaces 31500 -> 40500; Jul is after as-of.
+function historyReport() {
+  const input = materializeEvaluationCase(dataset, {
+    id: "reporting-date-history",
+    records: [
+      { id: "h-elm-jan", sourceText: "SYNTHETIC agreement: Elm outstanding USD 84000.00; Ridge participation 0.375; effective 2026-01-01.", share: "0.375" },
+      { id: "h-cedar-mar", sourceText: "SYNTHETIC schedule: Cedar distinct obligation USD 84000.00; Ridge participation 0.125; effective 2026-03-01.", share: "0.125", effectiveDate: "2026-03-01", borrowerId: "synthetic-borrower-cedar", obligationId: "synthetic-obligation-cedar-b", positionId: "synthetic-position-cedar-b" },
+      { id: "h-elm-jun", sourceText: "SYNTHETIC amendment: Elm outstanding USD 80000.00 replaces January balance; Ridge participation 0.375; effective 2026-06-01.", share: "0.375", amount: "80000.00", effectiveDate: "2026-06-01", supersedes: "h-elm-jan" },
+      { id: "h-oak-jul", sourceText: "SYNTHETIC schedule: Oak distinct obligation USD 9000.00; Ridge participation 1; effective 2026-07-01.", amount: "9000.00", effectiveDate: "2026-07-01", borrowerId: "synthetic-borrower-oak", obligationId: "synthetic-obligation-oak", positionId: "synthetic-position-oak" },
+    ],
+  });
+  return { format: "atlas.investigation-report/1", reproduced: true, syntheticOnly: true, input, result: calculateExposure(input.scope, input.records) };
+}
+
+test("reporting-date history reconstructs each effective date, applies the amendment and ends at the run result", () => {
+  const report = historyReport(), before = canonical(report);
+  const history = buildReportingDateHistory(report);
+  assert.equal(report.result.countedOnce, "40500.00");
+  assert.deepEqual(
+    history.points.map((p) => [p.asOf, p.status, p.countedOnce, p.countedOnceChange]),
+    [
+      ["2026-01-01", "calculated", "31500.00", null],
+      ["2026-03-01", "calculated", "42000.00", "10500.00"],
+      ["2026-06-01", "calculated", "40500.00", "-1500.00"],
+    ],
+  );
+  assert.deepEqual(history.points[2].changes, [
+    { recordId: "h-elm-jan", from: "counted-once", to: "superseded-amendment" },
+    { recordId: "h-elm-jun", from: "future-effective", to: "counted-once" },
+  ]);
+  assert.equal(history.points.every((p) => p.duplicateExclusions === "0.00"), true);
+  assert.equal(history.finalMatchesRun, true);
+  assert.equal(history.baseResultHash, report.result.resultHash);
+  assert.equal(canonical(report), before, "history never mutates the stored run");
+  const { historyHash, ...body } = history;
+  assert.equal(historyHash, sha256(body));
+  assert.equal(canonical(buildReportingDateHistory(report)), canonical(history), "deterministic");
+});
+
+test("reporting-date history reports a blocked date instead of a zero, and rejects a tampered run", () => {
+  const report = historyReport();
+  // A record for another holder is outside the holder scope and adds no reporting date.
+  report.input.records.push({ ...structuredClone(report.input.records[1]), id: "h-other-holder", lenderId: "synthetic-holder-other", effectiveDate: "2026-02-01" });
+  reseal(report);
+  assert.deepEqual(buildReportingDateHistory(report).points.map((p) => p.asOf), ["2026-01-01", "2026-03-01", "2026-06-01"]);
+  // January positions over-allocate the obligation (0.6 + 0.6); a reviewed June amendment
+  // reduces the second to 0.4. The run calculates; January is blocked, not zero.
+  const input = materializeEvaluationCase(dataset, {
+    id: "blocked-history",
+    records: [
+      { id: "b-first", sourceText: "SYNTHETIC: Elm USD 10000.00; Ridge position one participation 0.6; effective 2026-01-01.", amount: "10000.00", share: "0.6" },
+      { id: "b-second", sourceText: "SYNTHETIC: Elm USD 10000.00; Ridge position two participation 0.6; effective 2026-01-01.", amount: "10000.00", share: "0.6", positionId: "synthetic-position-elm-b" },
+      { id: "b-second-fix", sourceText: "SYNTHETIC amendment: Ridge position two participation 0.4; effective 2026-06-01.", amount: "10000.00", share: "0.4", positionId: "synthetic-position-elm-b", effectiveDate: "2026-06-01", supersedes: "b-second" },
+    ],
+  });
+  const blocked = buildReportingDateHistory({ format: "atlas.investigation-report/1", reproduced: true, syntheticOnly: true, input, result: calculateExposure(input.scope, input.records) });
+  assert.deepEqual(blocked.points.map((p) => [p.asOf, p.status, p.code || p.countedOnce]), [
+    ["2026-01-01", "blocked", "overallocated_participation"],
+    ["2026-06-01", "calculated", "10000.00"],
+  ]);
+  assert.equal(blocked.points[1].countedOnceChange, null, "no change is claimed against a blocked date");
+  assert.equal(blocked.finalMatchesRun, true);
+  const tampered = historyReport();
+  tampered.result.countedOnce = "1.00";
+  fails(() => buildReportingDateHistory(tampered), "integrity_failure");
 });

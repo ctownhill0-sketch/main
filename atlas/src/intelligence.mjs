@@ -9,10 +9,12 @@ import {
   weightedMinor,
   date,
   fail,
+  DomainError,
 } from "./domain.mjs";
 
 export const FINANCIAL_ANALYSIS_VERSION = "atlas.financial-analysis/1.0.0";
 export const SCENARIO_VERSION = "atlas.principal-multiplier/1.0.0";
+export const HISTORY_VERSION = "atlas.reporting-date-history/1.0.0";
 const compare = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const sorted = (items) => [...new Set(items)].sort(compare);
 const identifier = (value) => {
@@ -464,4 +466,83 @@ export function buildEntityCandidates(entities) {
     boundary:
       "Candidates suggest manual source-identity review only. Names, amounts, facilities, punctuation removal and fuzzy matching are not used. Recording a relationship never changes obligation or participation identities or financial arithmetic.",
   };
+}
+
+/**
+ * Reconstruct the stored run at every distinct effective date of the selected
+ * holder's records up to the run's own as-of date. Each point is a full
+ * calculateExposure over the SAME historical input with only `asOf` moved, so
+ * later-effective records and amendments apply exactly as the engine rules
+ * say. Nothing is interpolated, carried forward or read from current state. A
+ * date whose inputs do not calculate is reported as blocked, never as zero.
+ */
+export function buildReportingDateHistory(report) {
+  const { result, records } = verifiedBasis(report),
+    scope = report.input.scope,
+    dates = sorted(
+      [...records.values()]
+        .filter((r) => r.lenderId === scope.lenderId && r.effectiveDate <= scope.asOf)
+        .map((r) => r.effectiveDate),
+    );
+  if (dates.length > 400)
+    fail("history_too_large", "At most 400 reporting dates are reconstructed per run.");
+  const treatments = (trace) =>
+    new Map(trace.map((t) => [t.recordId, t.treatment]));
+  let previous = null;
+  const points = dates.map((asOf) => {
+    let point;
+    try {
+      const at = calculateExposure({ ...scope, asOf }, report.input.records),
+        now = treatments(at.trace),
+        before = previous ? treatments(previous.trace) : new Map(),
+        changes = sorted([...now.keys(), ...before.keys()])
+          .filter((id) => now.get(id) !== before.get(id))
+          .map((recordId) => ({
+            recordId,
+            from: before.get(recordId) || null,
+            to: now.get(recordId) || null,
+          }));
+      point = {
+        asOf,
+        status: "calculated",
+        gross: at.gross,
+        duplicateExclusions: at.duplicateExclusions,
+        countedOnce: at.countedOnce,
+        obligations: at.obligations,
+        positions: at.positions,
+        countedOnceChange: previous
+          ? money(moneyMinor(at.countedOnce) - moneyMinor(previous.countedOnce))
+          : null,
+        changes,
+        resultHash: at.resultHash,
+      };
+      previous = at;
+    } catch (error) {
+      if (!(error instanceof DomainError)) throw error;
+      point = { asOf, status: "blocked", code: error.code, message: error.message };
+    }
+    return point;
+  });
+  const last = points.at(-1),
+    body = {
+      version: HISTORY_VERSION,
+      engineVersion: ENGINE_VERSION,
+      measure: result.measure,
+      scope: result.scope,
+      baseResultHash: result.resultHash,
+      basis:
+        "Each point recalculates the stored run input with only the as-of date changed; reviewed supersession and future-effective rules apply unchanged.",
+      points,
+      finalMatchesRun:
+        last?.status === "calculated" &&
+        last.gross === result.gross &&
+        last.countedOnce === result.countedOnce &&
+        last.duplicateExclusions === result.duplicateExclusions,
+      limitations: [
+        "Only effective dates present in the stored input are reconstructed; no balances are interpolated between them.",
+        "A point reflects the reviews captured in the stored run, not later review decisions.",
+        "Measure is reviewed outstanding funded principal for one holder in one currency; no FX, commitment or accrual.",
+      ],
+    };
+  return withHash(body, "historyHash");
 }

@@ -36,6 +36,7 @@ import {
   entityCandidates,
   resolveEntities,
   financialAnalysis,
+  reportingDateHistory,
   createScenario,
   getScenario,
   compareVersions,
@@ -321,6 +322,12 @@ export async function createAtlasServer({
           res,
           200,
           financialAnalysis(domain, ctx, invId, tail.split("/")[1]),
+        );
+      else if (req.method === "GET" && /^runs\/[^/]+\/history$/.test(tail))
+        return json(
+          res,
+          200,
+          reportingDateHistory(domain, ctx, invId, tail.split("/")[1]),
         );
       else if (req.method === "POST" && /^runs\/[^/]+\/scenarios$/.test(tail))
         return json(
