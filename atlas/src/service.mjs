@@ -735,8 +735,13 @@ export function grantAccess(db, ctx, invId, input) {
     return { granted: true };
   });
 }
-export function getPassage(db, ctx, invId, id) {
-  const p = passage(db, ctx, invId, id);
+/**
+ * `verifiedVersions` may be shared across calls within ONE request so each
+ * original file is hashed once. Document access is still checked per passage.
+ * Never keep it across requests: it is an integrity memo, not a permission cache.
+ */
+export function getPassage(db, ctx, invId, id, verifiedVersions = new Map()) {
+  const p = passage(db, ctx, invId, id, verifiedVersions);
   return {
     id: p.id,
     documentId: p.document_id,
@@ -843,8 +848,9 @@ export function listPassages(
         " ORDER BY version_id,id LIMIT 100 OFFSET ?",
     )
     .all(...params, offset);
+  const pageVersions = new Map(); // this request only
   return {
-    passages: values.map((p) => getPassage(db, ctx, invId, p.id)),
+    passages: values.map((p) => getPassage(db, ctx, invId, p.id, pageVersions)),
     offset,
     total: db
       .prepare(

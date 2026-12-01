@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../.local/", import.meta.url));
-const TEST_PREFIX = /^(?:test-|analyst-review-|pdf-protocol-|recovery-|browser-)[0-9a-z-]*[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const TEST_PREFIX = /^(?:test-|analyst-review-|pdf-protocol-|recovery-|browser-|measure-phase2-)[0-9a-z-]*[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const remove = process.argv.includes("--yes");
 let entries = [];
 try {

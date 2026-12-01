@@ -131,8 +131,12 @@ function evidenceReference(passage) {
     documentHash: passage.documentHash,
   };
 }
+// Each passage cache is created inside one service call; its companion version memo
+// lets every original file be hashed once per call. Access is still checked per passage.
+const versionMemos = new WeakMap();
 function verifiedPassage(db, ctx, invId, id, cache) {
-  if (!cache.has(id)) cache.set(id, getPassage(db, ctx, invId, id));
+  if (!versionMemos.has(cache)) versionMemos.set(cache, new Map());
+  if (!cache.has(id)) cache.set(id, getPassage(db, ctx, invId, id, versionMemos.get(cache)));
   return cache.get(id);
 }
 /** A stored output hash is checked before its task text can supply provenance. */
@@ -196,7 +200,8 @@ function workflowBasis(db, ctx, invId, job, snap, passageCache) {
 function references(db, ctx, invId, snap, { recordIds = [], passageIds = [] }) {
   if (recordIds.some((id) => !snap.records.some((r) => r.id === id)))
     fail("not_found", "Resource not found.");
-  for (const id of passageIds) getPassage(db, ctx, invId, id);
+  const versions = new Map();
+  for (const id of passageIds) getPassage(db, ctx, invId, id, versions);
 }
 export function commandSnapshot(db, ctx, invId) {
   const data = context(db, ctx, invId),

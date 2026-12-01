@@ -7,7 +7,13 @@ Read the cloud header in `CLAUDE.md`/`AGENTS.md` first. Commits and pushes to `o
 - **Public bug fixed:** the Framer runtime cancelled cross-page `#` links (Home's "See Atlas in detail" went nowhere). `runtime/public-site.js` now lets cross-page anchors navigate; same-page smooth scroll is unchanged.
 - **Atlas UI fixes:** text below 11px raised to 0.75rem (11.25px); command-table record checkboxes enlarged to 24px.
 - **Public checks:** 20/20 Home/Atlas preview views and 72/72 interactions. The mobile crash repeats ran 5/5 clean (15/15 each, 0 renderer crashes). Fresh export `fac38a0cc68205c5238cb830` passes 70/70 privacy and delivery checks.
-- **Next:** Atlas UI for history and Nexus, a domain-reviewed private-credit corpus, and analyst acceptance.
+- **Added later on 1 Dec:**
+  - The Investigation command screen now shows **Reporting-date history** and **Nexus relationships** (with an as-of rebuild). Both load on request.
+  - Nexus `identity-decision` edges hold human entity decisions.
+  - Each original file is now hashed once per request when verifying a saved task's sources: about 2× faster at 2,000 rows.
+  - Atlas browser matrix 62/62; Atlas tests 144/144; public tests 273/273.
+- **Owner decisions:** GitHub `main` is complete; nothing is pending on the Mac. The contact form and legal copy stay on hold, and the owner will handle the contact form.
+- **Next:** a committed-versus-outstanding exposure measure (Nexus commitment concept), a domain-reviewed private-credit corpus, and analyst acceptance.
 
 ---
 
