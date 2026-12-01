@@ -1,3 +1,16 @@
+# Current status — 1 December 2026 (Claude, Codespace)
+
+Read the cloud header in `CLAUDE.md`/`AGENTS.md` first. Commits and pushes to `origin/main` are authorized; deployment is not. The four checks the 29 Nov product-integration handoff left pending were completed on 1 Dec. Results and fixes: [verification/BASELINE_20261201.md](verification/BASELINE_20261201.md).
+
+- **Delivered after `5d80c43`:** cloud baseline (`npm test` now starts its own website server), Atlas reporting-date history (`runs/:run/history`), the shared Nexus core (`nexus/ontology.mjs`) and a read-only Atlas projection (`runs/:run/nexus`).
+- **Complete authenticated Atlas browser matrix:** 60/60 checks, 120 views, Chromium + WebKit. Firefox is not installed. It previously stopped on three test-harness defects; none was an app bug.
+- **Public bug fixed:** the Framer runtime cancelled cross-page `#` links (Home's "See Atlas in detail" went nowhere). `runtime/public-site.js` now lets cross-page anchors navigate; same-page smooth scroll is unchanged.
+- **Atlas UI fixes:** text below 11px raised to 0.75rem (11.25px); command-table record checkboxes enlarged to 24px.
+- **Public checks:** 20/20 Home/Atlas preview views and 72/72 interactions. The mobile crash repeats ran 5/5 clean (15/15 each, 0 renderer crashes). Fresh export `fac38a0cc68205c5238cb830` passes 70/70 privacy and delivery checks.
+- **Next:** Atlas UI for history and Nexus, a domain-reviewed private-credit corpus, and analyst acceptance.
+
+---
+
 # Current continuation — 29 November 2026
 
 Read [the current integration directive](product-integration/OWNER_DIRECTIVE.md) and [implementation](product-integration/IMPLEMENTATION.md) before older handoff records. Active checkout: `/workspaces/main`. Phase II was pushed as1ce6fa7; the new milestone explicitly prohibits commit/push/reset/deployment. Current work adds source-grounded task findings, additive bundle evidence closure and curated real-product public proof from a separate authored fixture. Preserve the original4110workspace and all canonical/source libraries. Tests and captures are still being consolidated; do not reuse historical counts as current outcomes.
