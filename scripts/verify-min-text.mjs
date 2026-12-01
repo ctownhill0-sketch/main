@@ -1,0 +1,8 @@
+// Report visible text rendered below 11px on a route at a width.
+// Minimum readable text check (19 Nov 2026): reports visible text below 11px.
+// Usage: node scripts/verify-min-text.mjs /route 390 [/route width ...]. Exits 1 if any found.
+import {chromium} from 'playwright';
+const base=process.env.BASE||'http://127.0.0.1:3000';const pairs=[];for(let i=2;i<process.argv.length;i+=2)pairs.push([process.argv[i],Number(process.argv[i+1])]);const b=await chromium.launch();let found=0;for(const [route,w] of pairs){const p=await (await b.newContext({viewport:{width:w,height:844}})).newPage();
+await p.goto(base+route);const H=await p.evaluate(()=>document.documentElement.scrollHeight);for(let y=0;y<H;y+=800){await p.evaluate(y=>scrollTo(0,y),y);await p.waitForTimeout(80);}
+const r=await p.evaluate(()=>{const out={};const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){const t=n.textContent.trim();if(t.length<2)continue;const el=n.parentElement;if(el.closest('header,.pn-panel,[hidden],script,style'))continue;const cs=getComputedStyle(el);const fs=parseFloat(cs.fontSize);const rect=el.getBoundingClientRect();if(rect.width===0||cs.visibility==='hidden'||+cs.opacity===0)continue;if(fs<11){const sec=(el.closest('[class*="framer-"]')?.className||'').toString().split(' ').slice(0,2).join('.');const k=fs.toFixed(1)+'px '+(el.closest('section')?.className||'').toString().split(' ')[0];(out[k]??=[]).push(t.slice(0,28));}}return out;});
+const entries=Object.entries(r);found+=entries.length;console.log(route,w,entries.length?'':'clean');for(const [k,v] of entries)console.log('  ',k,v.length,JSON.stringify(v.slice(0,6)));}await b.close();process.exitCode=found?1:0;

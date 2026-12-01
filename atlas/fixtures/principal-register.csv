@@ -1,0 +1,5 @@
+source_key,borrower_id,lender_id,amount_kind,amount,share,currency,effective_date,obligation_hint
+register-a,synthetic-elm,synthetic-fund,outstanding_principal,120000.00,0.500000,USD,2026-10-01,facility-one
+schedule-a,synthetic-elm,synthetic-fund,outstanding_principal,120000.00,0.500000,USD,2026-10-01,facility-one
+register-b,synthetic-elm,synthetic-fund,outstanding_principal,40000.00,1.000000,USD,2026-10-01,facility-two
+register-c,synthetic-pine,synthetic-fund,outstanding_principal,40000.00,0.250000,USD,2026-10-01,facility-three

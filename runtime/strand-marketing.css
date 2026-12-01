@@ -1,0 +1,40 @@
+/* Strand Pulse: original 479px visual / flex accordion and alert row declarations.
+   Native text, neutral paint, readable sizing and responsive order are adaptations. */
+.strand-risk{max-width:1184px;width:calc(100% - 64px);margin:0 auto;padding:112px 0;color:#e4e4e4;font-family:inherit}
+.strand-risk__heading{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;margin-bottom:64px}
+.strand-risk h2{font:inherit;font-size:clamp(36px,4vw,52px);font-weight:400;line-height:1.08;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.strand-risk__heading>p{margin:0;font-size:18px;line-height:1.55;max-width:44ch;color:#aaa}
+.strand-risk__composition{display:flex;align-items:center;justify-content:space-between;gap:72px}
+.strand-risk__stage{flex:none;width:479px;max-width:45%;min-width:0;padding:36px 0}
+.strand-risk .framer-vevd32{height:min-content;overflow:clip;flex-flow:column;place-content:center;align-items:center;gap:24px;width:100%;padding:0;display:flex;position:relative}
+.strand-risk__basis{align-self:flex-start;margin:0;color:#aaa;font-size:14px;line-height:1.4}
+.strand-risk .framer-1c17hc8{height:min-content;overflow:clip;flex-flow:column;flex:none;place-content:center;align-items:center;gap:4px;width:100%;padding:0;display:flex;position:relative}
+.strand-risk .framer-177z0db-container{flex:none;width:100%;height:auto;position:relative}
+.strand-risk .framer-0QxyJ.framer-1f6zhc4{height:min-content;overflow:clip;flex-flow:row;place-content:flex-start;align-items:flex-start;gap:12px;width:100%;padding:20px;display:flex;position:relative;box-sizing:border-box;background:#141414;border:1px solid #333;border-radius:12px}
+.strand-risk .framer-1aencd0{height:auto;overflow:clip;flex-flow:column;flex:1 0 0;place-content:center;align-items:center;gap:12px;width:1px;padding:0;display:flex;position:relative}
+.strand-risk .framer-1vg2fx2{flex-flow:row;flex:none;place-content:center;align-items:center;gap:16px;width:100%;height:min-content;padding:0;display:flex;position:relative;overflow:visible}
+.strand-risk .framer-nmwzxo{flex:1 0 0;width:1px;position:relative}
+.strand-risk .framer-nmwzxo h3{font:inherit;font-size:19px;line-height:1.3;letter-spacing:-.02em;font-weight:500;margin:0}
+.strand-risk .framer-w4go0c{height:min-content;overflow:clip;flex-flow:column;flex:none;place-content:center;align-items:center;gap:16px;width:min-content;padding:4px 8px;display:flex;position:relative;background:#252525;border-radius:6px}
+.strand-risk .framer-16l7ezr p{font-size:12px;line-height:1.3;margin:0;white-space:nowrap;color:#c6c6c6}
+.strand-risk .framer-cvwtdd{height:min-content;overflow:clip;flex-flow:row;flex:none;place-content:center;align-items:center;gap:8px;width:100%;padding:0;display:flex;position:relative}
+.strand-risk .framer-1jx3m78{width:100%;font-size:16px;line-height:1.5;color:#aaa}
+.strand-risk .framer-1jx3m78 p{margin:0}
+.strand-risk__detail{margin-top:28px;min-height:160px}
+.strand-risk__detail-label{margin:0 0 10px;font-size:14px;line-height:1.4;color:#aaa}
+.strand-risk__detail>div>p:last-child{font-size:20px;line-height:1.45;margin:0;letter-spacing:-.015em}
+.strand-risk__disclosure{margin:24px 0 0;color:#aaa;font-size:13px;line-height:1.5}
+.strand-risk .framer-1fxtjv0{flex-flow:column;flex:1 0 0;place-content:center;align-items:center;gap:4px;width:1px;height:min-content;padding:0;display:flex;position:relative;overflow:visible}
+.strand-risk__option{width:100%;border-bottom:1px solid #303030}
+.strand-risk__option:last-child{border-bottom:0}
+.strand-risk [data-strand-risk-select]{cursor:pointer;height:min-content;overflow:clip;flex-flow:column;flex:none;place-content:flex-start;align-items:flex-start;gap:20px;width:100%;padding:22px 0;display:flex;position:relative;background:transparent;color:#aaa;border:0;text-align:left;font:inherit;min-height:68px}
+.strand-risk [data-strand-risk-select][aria-expanded="true"],.strand-risk [data-strand-risk-select]:hover{color:#e4e4e4}
+.strand-risk [data-strand-risk-select]:focus-visible{outline:2px solid #e4e4e4;outline-offset:5px}
+.strand-risk .framer-1sudv2e{width:100%}.strand-risk .framer-1ncr3yu{display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:21px;line-height:1.35;font-weight:500;letter-spacing:-.02em}
+.strand-risk__dots{display:flex;gap:2px;flex:none}.strand-risk__dots i{display:block;width:2px;height:2px;border-radius:1px;background:currentColor}
+.strand-risk [aria-expanded="true"] .strand-risk__dots i:nth-child(2){transform:translateY(-2px)}.strand-risk [aria-expanded="true"] .strand-risk__dots i:nth-child(3){transform:translateY(-4px)}.strand-risk [aria-expanded="true"] .strand-risk__dots i:nth-child(4){transform:translateY(-2px)}
+.strand-risk__summary{display:block;margin-top:16px;font-size:16px;line-height:1.55;font-weight:400;letter-spacing:0;color:#aaa;max-width:52ch}
+.strand-risk [hidden]{display:none}
+@media(max-width:1000px){.strand-risk__composition,.strand-risk__heading{gap:40px}.strand-risk__stage{width:45%}.strand-risk .framer-1vg2fx2{flex-wrap:wrap;justify-content:flex-start}.strand-risk .framer-nmwzxo{flex-basis:100%;width:100%}}
+@media(max-width:809px){.strand-risk{width:calc(100% - 40px);padding:72px 0}.strand-risk__heading{grid-template-columns:1fr;gap:24px;margin-bottom:28px}.strand-risk__composition{flex-direction:column;align-items:stretch;gap:20px}.strand-risk__stage{width:100%;max-width:none;padding:12px 0}.strand-risk .framer-1fxtjv0{flex:none;width:100%;order:-1}.strand-risk__detail{min-height:0}.strand-risk__option .strand-risk__stage{padding:28px 0}.strand-risk .framer-1vg2fx2{flex-wrap:nowrap}.strand-risk .framer-nmwzxo{flex-basis:0;width:1px}.strand-risk__detail>div>p:last-child{font-size:20px}}
+@media(max-width:370px){.strand-risk .framer-1vg2fx2{flex-wrap:wrap}.strand-risk .framer-nmwzxo{flex-basis:100%;width:100%}}

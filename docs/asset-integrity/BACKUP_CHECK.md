@@ -1,0 +1,6 @@
+# Preserved application backup check
+
+15 November 2026. Both complete prior-application copies remain outside the active public website at ~/stoneward-genesis-backups/asset-reset-2026-11-14-084504. No backup was restored, modified or deleted. Directory and public setup/source samples were checked for existence and readability; credentials and database contents were not printed. This is an existence/readability check, not a new full-byte verification. The prior full-byte manifest verification is retained in earlier reports.
+
+- {'copy': 'repository', 'outsideActiveProject': True, 'exists': True, 'samplePaths': [{'path': 'package.json', 'exists': True, 'readable': True}, {'path': 'src/app/layout.tsx', 'exists': True, 'readable': True}, {'path': 'src/server', 'exists': True, 'readable': True}, {'path': 'migrations', 'exists': True, 'readable': True}, {'path': 'docs/GENESIS_HANDOFF.md', 'exists': True, 'readable': True}]}
+- {'copy': 'retired-working-tree', 'outsideActiveProject': True, 'exists': True, 'samplePaths': [{'path': 'package.json', 'exists': True, 'readable': True}, {'path': 'src/app/layout.tsx', 'exists': True, 'readable': True}, {'path': 'src/server', 'exists': True, 'readable': True}, {'path': 'migrations', 'exists': True, 'readable': True}, {'path': 'docs/GENESIS_HANDOFF.md', 'exists': True, 'readable': True}]}

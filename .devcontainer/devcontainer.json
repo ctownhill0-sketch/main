@@ -1,0 +1,57 @@
+{
+  "name": "STONEWARD Genesis",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    // Atlas requires Node 26+ (atlas/package.json engines); the website requires >=24.15.
+    "ghcr.io/devcontainers/features/node:1": { "version": "26" },
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    // Only needed to regenerate atlas/fixtures/synthetic-terms.pdf (reportlab).
+    "ghcr.io/devcontainers/features/python:1": { "version": "3.12", "installTools": false }
+  },
+  "hostRequirements": { "cpus": 4, "memory": "8gb", "storage": "32gb" },
+
+  "customizations": {
+    "codespaces": {
+      // Grants this Codespace read access to the PRIVATE licensed-asset repository.
+      // You are asked to authorise this once, when the Codespace is created.
+      "repositories": {
+        "ctownhill0-sketch/stoneward-private-assets": { "permissions": { "contents": "read" } }
+      },
+      "openFiles": ["docs/CLOUD_DEVELOPMENT.md"]
+    },
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "openai.chatgpt",
+        "ms-playwright.playwright",
+        "qwtel.sqlite-viewer",
+        "github.vscode-pull-request-github"
+      ],
+      "settings": {
+        "files.eol": "\n",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postAttachCommand": "bash .devcontainer/status.sh",
+
+  "containerEnv": {
+    "PORT": "3000",
+    "ATLAS_PORT": "4100",
+    "PLAYWRIGHT_BROWSERS_PATH": "/home/vscode/.cache/ms-playwright"
+  },
+
+  // Both servers bind to 127.0.0.1 only. Codespaces forwards these ports
+  // PRIVATELY (GitHub sign-in required). Never change a port to Public:
+  // Atlas is an authenticated, non-public application.
+  "forwardPorts": [3000, 4100, 4110],
+  "portsAttributes": {
+    "3000": { "label": "STONEWARD website", "onAutoForward": "notify" },
+    "4100": { "label": "Atlas (persistent workspace) — PRIVATE", "onAutoForward": "silent" },
+    "4110": { "label": "Atlas demo app — PRIVATE", "onAutoForward": "silent" }
+  },
+  "otherPortsAttributes": { "onAutoForward": "ignore" },
+  "remoteUser": "vscode"
+}

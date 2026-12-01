@@ -1,0 +1,32 @@
+{
+  "name": "stoneward-genesis",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "The supplied Asset Framer website with STONEWARD branding.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "start": "node server.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node scripts/verify-transformation-public.mjs",
+    "source:footer": "node scripts/generate-asset-footer.mjs",
+    "atlas:dev": "npm --prefix atlas run dev",
+    "atlas:test": "npm --prefix atlas test",
+    "atlas:demo": "npm --prefix atlas run demo",
+    "atlas:provision": "npm --prefix atlas run provision",
+    "export": "node scripts/export-public.mjs",
+    "preview:static": "node scripts/serve-static.mjs",
+    "atlas:demo:app": "npm --prefix atlas run demo:app",
+    "atlas:backup": "node atlas/src/backup.mjs",
+    "atlas:test:browser": "npm --prefix atlas run test:browser --",
+    "atlas:evaluate": "npm --prefix atlas run evaluate"
+  },
+  "engines": {
+    "node": ">=24.15.0",
+    "npm": ">=10"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0"
+  }
+}

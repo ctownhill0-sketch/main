@@ -1,0 +1,32 @@
+/* Relay exception story (19 Nov 2026). See lib/relay-exception.mjs for source boundaries. */
+.rx-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 72px;margin:120px 0 40px;align-items:start}
+.rx-problem h2{font-size:clamp(34px,4.2vw,56px);line-height:1.05;letter-spacing:-.03em;font-weight:400;margin:0 0 20px;max-width:14ch}
+.rx-problem p{font-size:18px;line-height:1.6;color:#a8a8a8;max-width:42ch;margin:0}
+.rx-statement{grid-column:1/-1;margin:24px 0 8px;font-size:clamp(26px,3.2vw,42px);line-height:1.2;letter-spacing:-.02em;max-width:30ch;color:#f1f1f1}
+/* 20 Nov 2026: words are always full contrast; the Ordina appear animates transform/opacity/blur only. */
+.rx-statement .rx-word{display:inline-block}
+
+.rx-record{grid-column:1/-1;background:#121212;border:1px solid #ffffff17;border-radius:8px;padding:32px 36px}
+.rx-record-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8f8f8f}
+.rx-record h3{font-size:clamp(24px,2.4vw,32px);font-weight:400;letter-spacing:-.02em;margin:14px 0 26px}
+.rx-phases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;list-style:none;margin:0 0 30px;padding:0;font-size:13px;color:#7d7d7d}
+.rx-phases li{display:flex;flex-direction:column;gap:10px}
+.rx-bar{display:block;height:3px;border-radius:2px;background:#2a2a2a}
+.rx-phases .is-done{color:#bdbdbd}.rx-phases .is-done .rx-bar{background:#8f8f8f}
+.rx-phases .is-current{color:#f1f1f1}.rx-phases .is-current .rx-bar{background:#d2c7a8}
+.rx-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px 32px;margin:0 0 26px;padding:24px 0 0;border-top:1px solid #262626}
+.rx-field dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8f8f8f;margin:0 0 6px}
+.rx-field dd{margin:0;font-size:15.5px;line-height:1.55;color:#e4e4e4}
+.rx-pill{display:inline-flex;align-items:center;min-height:22px;padding:1px 9px;margin-left:4px;border-radius:999px;font-size:12px;letter-spacing:.02em;white-space:nowrap;vertical-align:1px}
+.rx-pill--open{background:#2a2518;color:#e3d6b0;border:1px solid #d2c7a855}
+.rx-pill--muted{background:transparent;color:#a9a9a9;border:1px dashed #ffffff33}
+.rx-records{list-style:none;margin:0;padding:0;border-top:1px solid #262626}
+.rx-records li{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:10px 0;border-bottom:1px solid #222;font-size:15px}
+.rx-records li.is-exception .rx-rec-label{color:#f1f1f1}
+.rx-boundary{margin:20px 0 0;font-size:13.5px;color:#9a9a9a}
+@media(max-width:900px){.rx-story{grid-template-columns:1fr;gap:28px;margin:80px 0 24px}.rx-record{padding:24px 20px}}
+@media(max-width:600px){.rx-phases{grid-template-columns:repeat(5,minmax(52px,1fr));overflow-x:auto;font-size:12px}.rx-statement{font-size:24px}.rx-problem p{font-size:16.5px}}
+@media(prefers-reduced-motion:reduce){.rx-statement .rx-word{transition:none}}
+.rx-problem{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 72px;align-items:end}
+.rx-problem h2{margin:0}
+@media(max-width:900px){.rx-problem{grid-template-columns:1fr}}

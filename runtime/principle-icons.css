@@ -1,0 +1,5 @@
+/* Keep the original Asset card/frame geometry. These are images, not controls. */
+[data-asset-restoration="reviews"] img[src^="/brand/principles/"]{object-fit:contain!important;transform:translateY(0);transition:transform 180ms cubic-bezier(.44,0,.56,1)}
+[data-asset-restoration="reviews"] [data-principle-card]:is(:hover,:focus-within) img[src^="/brand/principles/"]{transform:translateY(-2px)}
+[data-asset-restoration="reviews"] a[data-principle-icon-link]:focus-visible{outline:2px solid #E4E4E4;outline-offset:5px;border-radius:50%}
+@media(prefers-reduced-motion:reduce){[data-asset-restoration="reviews"] img[src^="/brand/principles/"]{transform:none!important;transition:none!important}}

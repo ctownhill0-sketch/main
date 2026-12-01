@@ -1,0 +1,18 @@
+/* Exact source-image text regions. All photographic pixels, original image
+ * resources, crop, white stacked UI, card layout and motion stay underneath.
+ * Reference coordinates use the original 512x392 image rendition. */
+[data-asset-infrastructure] .asset-evidence-wording{position:absolute;pointer-events:none;z-index:1;overflow:visible;visibility:hidden;font-family:Inter,"Host Grotesk",sans-serif;color:#0b0b0b}
+[data-asset-infrastructure] .asset-evidence-wording[data-ready=true]{visibility:visible}
+[data-asset-infrastructure] .asset-evidence-wording-row{position:absolute;left:21.65%;width:56.65%;height:12.75%;background:#e4e4e4;display:flex;justify-content:space-between;align-items:center;padding:0 calc(13px * var(--asset-evidence-scale));gap:calc(6px * var(--asset-evidence-scale));box-sizing:border-box}
+[data-asset-infrastructure] .asset-evidence-wording-row-0{top:28.06%}
+[data-asset-infrastructure] .asset-evidence-wording-row-1{top:43.62%}
+[data-asset-infrastructure] .asset-evidence-wording-row-2{top:59.44%}
+[data-asset-infrastructure] .asset-evidence-wording-row>span{display:flex;flex-direction:column;gap:calc(4px * var(--asset-evidence-scale));white-space:nowrap}
+[data-asset-infrastructure] .asset-evidence-wording-row strong{font-size:calc(11.5px * var(--asset-evidence-scale));line-height:1.1;font-weight:600;letter-spacing:0}
+[data-asset-infrastructure] .asset-evidence-wording-row>span>span{font-size:calc(10px * var(--asset-evidence-scale));line-height:1.1;color:#d2d2d2}
+[data-asset-infrastructure] .asset-evidence-wording-row small{display:block;flex:none;font-size:calc(5.5px * var(--asset-evidence-scale));line-height:1;text-align:center;min-width:calc(51px * var(--asset-evidence-scale));padding:calc(7px * var(--asset-evidence-scale)) calc(8px * var(--asset-evidence-scale));border-radius:999px;background:#fff;color:#a8a8a8;white-space:nowrap}
+/* 19 Nov 2026 legibility: the evidence wording is scaled by --asset-evidence-scale, measured
+   at 0.56-0.70 wherever it renders (320-1440px), so its secondary labels fell to 3-8px. Keep
+   the original photograph and painted bars; show only the primary label at a readable size. */
+[data-asset-infrastructure] .asset-evidence-wording-row strong{font-size:max(11px,calc(11.5px * var(--asset-evidence-scale)))}
+[data-asset-infrastructure] .asset-evidence-wording-row>span>span,[data-asset-infrastructure] .asset-evidence-wording-row small{display:none}

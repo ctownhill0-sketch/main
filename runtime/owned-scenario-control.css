@@ -1,0 +1,26 @@
+/* Actual Plainrate StudioKit ce/le control declarations and hierarchy, scoped.
+   Theme variables resolve to Asset black/silver. Touch/focus/error adaptations
+   and a native DOM controller replace React; see the source provenance note. */
+.sw-owned-scenario-control{--osc-surface:#e4e4e4;--osc-accent:#e4e4e4;--osc-ink:#e4e4e4;--osc-muted:#b5b5b5;--osc-field:#343434;display:grid;gap:8px;min-width:0;font-family:"Host Grotesk",sans-serif;color:var(--osc-ink);font-size:14px}
+.sw-owned-scenario-control .osc-heading{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sw-owned-scenario-control .osc-heading label{line-height:1.5;cursor:pointer}
+.sw-owned-scenario-control .osc-exact-wrap{display:inline-flex;align-items:baseline;flex:none;gap:2px;font-variant-numeric:tabular-nums}
+.sw-owned-scenario-control .sk-num{border:0;border-bottom:1px dashed transparent;border-radius:0;background:transparent;padding:0 0 1px;margin:0;outline:none;text-align:right;font:inherit;color:inherit;cursor:text;transition:border-color .2s;width:4.6ch;min-height:44px;max-width:100%;box-sizing:border-box;caret-color:var(--osc-ink)}
+.sw-owned-scenario-control .sk-num:hover{border-bottom-color:color-mix(in srgb,var(--osc-ink) 30%,transparent)}
+.sw-owned-scenario-control .sk-num:focus{border-bottom-color:var(--osc-accent)}
+.sw-owned-scenario-control .sk-num:focus-visible{outline:2px solid var(--osc-accent);outline-offset:2px}
+.sw-owned-scenario-control .sk-num[aria-invalid=true]{border-bottom-style:solid;border-bottom-color:var(--osc-accent)}
+.sw-owned-scenario-control input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;min-height:44px;border:0;border-radius:99px;outline:none;margin:0;cursor:pointer;display:block;box-sizing:border-box;background:transparent;accent-color:var(--osc-accent)}
+.sw-owned-scenario-control input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(var(--osc-accent),var(--osc-accent)) no-repeat 0 0/var(--osc-range-fill,0%) 100%,var(--osc-field)}
+.sw-owned-scenario-control input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:linear-gradient(var(--osc-accent),var(--osc-accent)) no-repeat 0 0/var(--osc-range-fill,0%) 100%,var(--osc-field)}
+.sw-owned-scenario-control input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--osc-surface);box-shadow:0 0 0 1px rgba(11,11,11,.12),0 4px 12px rgba(11,11,11,.18);cursor:grab}
+.sw-owned-scenario-control input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--osc-surface);box-shadow:0 0 0 1px rgba(11,11,11,.12),0 4px 12px rgba(11,11,11,.18);cursor:grab}
+.sw-owned-scenario-control input[type=range]:focus-visible{outline:2px solid var(--osc-accent);outline-offset:2px}
+.sw-owned-scenario-control input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px color-mix(in srgb,var(--osc-accent) 22%,transparent),0 0 0 1px var(--osc-accent)}
+.sw-owned-scenario-control input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px color-mix(in srgb,var(--osc-accent) 22%,transparent),0 0 0 1px var(--osc-accent)}
+.sw-owned-scenario-control .osc-note{font-size:12.5px;color:var(--osc-muted);line-height:1.6}
+.sw-owned-scenario-control .osc-status{font-size:12.5px;color:var(--osc-ink);line-height:1.5;margin:4px 0 0;overflow-wrap:anywhere}
+.sw-owned-scenario-control .osc-status[hidden]{display:none}
+.sw-owned-scenario-control .osc-summary{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sw-owned-scenario-control ::selection{color:#0b0b0b;background:#e4e4e4}
+@media(prefers-reduced-motion:reduce){.sw-owned-scenario-control .sk-num{transition:none}}

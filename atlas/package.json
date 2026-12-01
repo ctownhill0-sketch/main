@@ -1,0 +1,27 @@
+{
+  "name": "stoneward-atlas-local",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Isolated local synthetic-data Atlas investigation service; no production or AI claim.",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "dev": "node src/server.mjs",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "demo": "node src/demo.mjs",
+    "provision": "node src/provision.mjs",
+    "demo:app": "node src/demo-app.mjs",
+    "backup": "node src/backup.mjs",
+    "test:browser": "node test/browser-workspace.mjs",
+    "evaluate": "node src/evaluate.mjs",
+    "measure:phase2": "node test/measure-phase2.mjs"
+  },
+  "dependencies": {
+    "better-auth": "1.7.28",
+    "zod": "4.6.7",
+    "csv-parse": "7.0.3",
+    "pdfjs-dist": "6.5.438"
+  }
+}

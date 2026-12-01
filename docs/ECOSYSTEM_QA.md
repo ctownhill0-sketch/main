@@ -1,0 +1,30 @@
+# Ecosystem interaction verification
+
+`node scripts/verify-ecosystem-interactions.mjs --base http://127.0.0.1:3205 --phase interactions-UNIQUE-PHASE` runs the new production-route interaction suite. Use a unique lowercase phase with letters, numbers and hyphens. It writes `artifacts/ecosystem/<phase>/report.json` and screenshots, and leaves the existing `scripts/verify-public-buildout.mjs` suite unchanged. The stable nonwatch preview is preferred so a development watcher cannot interrupt the run.
+
+The suite has **31 grouped checks**, including complete journeys through all eight demonstrations at 1440px and 320px, all three analytical lenses on each of five industry pages at both widths, desktop navigation through eight product destinations, mobile menu cleanup, actual homepage hero selection, reduced-motion keyboard behavior and refresh clearing local state. A group contains several state assertions; the count is not a claim of separate automated accessibility or production capability certifications.
+
+Covered behavior:
+
+- Atlas graph keyboard selection, filtered/disconnected relationship tracing, list selection, contextual evidence, missing/unverified claim sources, deterministic scenario changes, reset, escaped notes, reversible local review and separate unchanged Bramvox/Splendrel aggregate values.
+- Meridian network, instrument, custody, transaction-path and keyboard node selection; Aegis evidence request, review history and documentation filtering; Strata senior/subordinated/equity priority under a deterministic asset-pool shock; Nexus layer/product selection and explicit absence of an API endpoint.
+- AI Workforce permission blocking, all five roles, interrupt/resume, prewritten workflow stages, changes/approval/rejection, escaped notes and reset. Relay source checks, gated exception handling, review-only disposition and reversal. Signet incomplete review, unresolved identity evidence, profile switching and reset.
+- Five industry pages with accurate selected-tab semantics, changing questions/outputs and Home/End keyboard navigation. Products desktop Enter/Escape, all eight local destinations, mobile touch/details behavior, focus return, body-scroll restoration and breakpoint cleanup.
+
+Each browser context records page errors, console errors, resource HTTP failures, failed requests, offsite requests and attempted non-GET/HEAD requests. External requests and mutations are blocked and cause the suite to fail; they are not silently allowed. Runs invoke no actual AI model, upload, delivery, financial operation or external service.
+
+## Recorded runs and corrections
+
+The first integrated run, `artifacts/ecosystem/interactions-final-20261114/report.json`, completed with **28 of 31 groups passing**, zero page errors, zero offsite/mutation requests and two actual homepage resource failures. The failed resource paths were `/%22/brand/symbol-light.svg/%22` and `/%22/brand/wordmark-light.svg/%22`, each accompanied by a console error. The root identified and fixed the compiled-homepage literal-branding adapter’s double escaping of server-authored HTML. This was an integration defect, not a successful first pass.
+
+Three failed assertions were harness assumptions: the mobile menu contains Atlas in both primary navigation and its products section, so the eight-entry check now scopes the product section; Meridian’s default network labels its credit record differently from the selected Estuary network, so that network is explicitly selected before the reduced-motion assertion; AI notes are available at review, so the refresh-memory check now completes the manual stages and records an approved local note before reloading. No product behavior was weakened to satisfy these checks.
+
+Initial long-element screenshots used `locator.screenshot()`. Inspecting actual images revealed that fixed navigation and its offscreen skip link could be stitched over the middle of a captured element. Those first-run images remain as evidence but are not used for final visual review. The corrected screenshot helper scrolls the document to its natural top, measures the target’s actual bounds and uses Chromium’s `page.screenshot({fullPage:true, clip})`. A 320px Atlas scenario capture was inspected to confirm that the resulting section has no overlaid header. No page CSS, opacity, content visibility, transforms or image loading is overridden.
+
+The corrected complete run, `artifacts/ecosystem/interactions-corrected-20261114/report.json`, passed **31 of 31 groups** on the restarted stable preview at `127.0.0.1:3205`, from 22:56:18 to 22:56:37 UTC on 14 November 2026. It recorded **zero** page errors, console errors, resource failures, failed requests, offsite requests or mutation attempts, and produced **31 real state screenshots**. Atlas desktop review, 320px scenario, compact homepage hero, 320px Relay recorded state, desktop sports-finance lens and desktop Meridian provenance captures were visually inspected after the corrected run. These clean clips do not contain the earlier fixed-header stitching artifact. Independent finish review and the complete root route-width matrix are still separate evidence.
+
+## Scope and limits
+
+The root’s full route/width suite independently covers the 28-route opening/full-page matrix and legacy public behavior. Its build, unit/HTTP, full-route and source/backup results are separate evidence; this interaction suite does not inherit historical passes. Atlas’s isolated 31 checks and six pure model tests are documented in `ECOSYSTEM_ATLAS.md`; workflow and product agents have additional isolated verification.
+
+All browser coverage uses Chromium viewport emulation and synthesized keyboard/touch input. No physical device, Safari/Firefox, native screen reader, comprehensive WCAG conformance, financial decision validation, external delivery, deployment or legal approval is claimed. Screenshot captures are real rendered local states; assertions and network logs cannot substitute for visual inspection or independent finish review.

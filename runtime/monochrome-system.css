@@ -1,0 +1,16 @@
+:root{--sw-bg:#0b0b0b;--sw-panel:#151515;--sw-text:#f1f1f1;--sw-muted:#a8a8a8;--sw-line:#303030;--sw-blue:#e4e4e4;--sw-white:#fff;--mono-deep:#050505;--mono-surface:#111;--mono-raised:#1c1c1c;--mono-rule:#303030;--mono-heading:#fff;--mono-text:#f1f1f1;--mono-secondary:#a8a8a8;--mono-muted:#777}
+body{background:#0b0b0b}::selection{background:#e4e4e4;color:#0b0b0b}
+.sw-native-main :is(h1,h2,h3),.sw-header{color:var(--mono-heading)}
+.sw-native-main :is(button,input,select,textarea){accent-color:#e4e4e4;caret-color:#f1f1f1}
+.sw-native-main :focus-visible,.sw-header :focus-visible,.sw-section :focus-visible{outline-color:#e4e4e4}
+/* Actual Saro Suite source media remains geometry; its UI backplates become dark. */
+.sw-public-suite{--token-508d8289-25ef-4942-8ace-93b0f73882a7:#151515;--token-dc5d3ffd-db03-41bd-8265-f8668ab12f72:#1c1c1c;--token-3e5e4f46-604f-47d9-b943-35de2c6526b5:#171717;--token-50b965f8-3dd0-4b5b-954b-00ae647dc9a4:#f1f1f1;--token-c7ef41f1-c7e2-4a37-bfcb-9740cdd2a18c:#a8a8a8;--token-bdcd5add-4d55-4d64-bedd-a5b4a92cf17a:#303030}
+.sw-public-suite [data-framer-name="Stage"]{background:#111!important;color:#f1f1f1}
+.sw-public-suite [data-framer-name="Stage"] .framer-text{--framer-text-color:#f1f1f1!important;color:#f1f1f1!important}
+/* Global scene adapters share the same ground rather than light dashboard trays. */
+.sw-frame-stage,.sw-source-stage,.sw-product-frame,.sw-ver-stage{background-color:#111!important;color:#f1f1f1}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Neutral browser-native links and primary controls, including captured source chrome. */
+body a{color:inherit}body{color:#f1f1f1}
+body :is(a,button,[role="button"],summary,input,select,textarea){-webkit-tap-highlight-color:rgba(228,228,228,.12)}
+.sw-button:not(.sw-button-secondary),.ax-primary,.sw-wf-primary{background:#f1f1f1;color:#0b0b0b!important}

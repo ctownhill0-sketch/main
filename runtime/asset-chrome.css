@@ -1,0 +1,12 @@
+/* Existing Products navigation behavior inside the original 1080px/65px shell. */
+.sw-header,.sw-compiled-header{height:65px}
+.sw-nav-inner{max-width:1080px;height:65px;padding:0}
+@media(max-width:1199.98px){.sw-nav-inner{padding:0 24px}}
+@media(max-width:599px){.sw-nav-inner{padding:0 16px}}
+/* Actual source footer variants use their original captured CSS and markup. */
+[data-source-fragment="asset-footer"]{width:100%}
+[data-asset-footer-variant]{display:none}
+@media(min-width:1200px){[data-asset-footer-variant="desktop"]{display:block}}
+@media(min-width:810px) and (max-width:1199.98px){[data-asset-footer-variant="tablet"]{display:block}}
+@media(max-width:809.98px){[data-asset-footer-variant="mobile"]{display:block}}
+[data-source-fragment="asset-footer"] :focus-visible{outline:2px solid #e4e4e4;outline-offset:5px}

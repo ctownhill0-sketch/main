@@ -1,0 +1,37 @@
+/* Focus Brand Studio assets/6fa0349f.js Journal source transfer.
+ * Actual fjg hierarchy/declarations and reveal timings; scoped STONEWARD palette,
+ * semantic headings and visible default. See SOURCE_FOCUS_MATRIX.json. */
+.focusbrand-editorial.fjg{container-type:inline-size;width:100%;font-family:var(--sw-font,"Host Grotesk",sans-serif);--r:16px;--fjg-bg:#0b0b0b;--fjg-surface:#111;--fjg-border:#303030;--fjg-text:#e4e4e4;--fjg-muted:#b8b8b8;--fjg-soft:#e4e4e4;--fjg-accent:#e4e4e4;--fjg-ink:#0b0b0b;--fjg-ease:cubic-bezier(.22,1,.36,1)}
+.focusbrand-editorial *{box-sizing:border-box;min-width:0}
+.focusbrand-editorial .fjg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,auto);gap:4px}
+.focusbrand-editorial .fjg-post{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:20px;padding:clamp(24px,2.2vw,32px);border-radius:var(--r);overflow:hidden;background:var(--fjg-surface);color:inherit;text-decoration:none;opacity:1;transform:none}
+.focusbrand-editorial .fjg-post::after{content:"";position:absolute;inset:0;z-index:3;border:1px solid var(--fjg-border);border-radius:inherit;pointer-events:none;transition:border-color .6s var(--fjg-ease)}
+.focusbrand-editorial .fjg-post:hover::after,.focusbrand-editorial .fjg-post:focus-visible::after{border-color:#b8b8b8}
+.focusbrand-editorial .fjg-post:focus-visible{outline:2px solid #e4e4e4;outline-offset:4px;z-index:4}
+.focusbrand-editorial .fjg-lead{grid-row:1/span 2;padding:4px;gap:0}
+.focusbrand-editorial .fjg-cover{position:relative;display:block;aspect-ratio:16/9;border-radius:calc(var(--r) - 4px);overflow:hidden}
+.focusbrand-editorial .fjg-cover img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.6s var(--fjg-ease)}
+.focusbrand-editorial .fjg-lead:hover .fjg-cover img,.focusbrand-editorial .fjg-lead:focus-visible .fjg-cover img{transform:scale(1)}
+.focusbrand-editorial .fjg-body{display:flex;flex-direction:column;gap:12px}
+.focusbrand-editorial .fjg-lead .fjg-body,.focusbrand-editorial .fjg-lead .fjg-foot{padding:0 clamp(20px,2vw,28px)}
+.focusbrand-editorial .fjg-lead .fjg-body{flex:1;padding-top:clamp(20px,2vw,28px)}
+.focusbrand-editorial .fjg-lead .fjg-foot{padding-block:20px clamp(20px,2vw,28px)}
+.focusbrand-editorial .fjg-title{display:block;max-width:30ch;margin:0;font-size:24px;font-weight:400;line-height:32px;letter-spacing:-.01em;color:var(--fjg-text)}
+.focusbrand-editorial .fjg-text{display:block;max-width:44ch;font-size:14px;line-height:20px;color:var(--fjg-muted)}
+.focusbrand-editorial .fjg-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:auto}
+.focusbrand-editorial .fjg-by{font-size:12px;line-height:16px;color:var(--fjg-muted)}
+.focusbrand-editorial .fjg-go{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:#ffffff14;transition:background-color .5s var(--fjg-ease),color .5s var(--fjg-ease)}
+.focusbrand-editorial .fjg-go svg{width:14px;height:14px;fill:none;stroke:var(--fjg-text);stroke-width:1.4;transition:stroke .5s var(--fjg-ease)}
+.focusbrand-editorial .fjg-post:hover .fjg-go,.focusbrand-editorial .fjg-post:focus-visible .fjg-go{background:var(--fjg-accent);color:var(--fjg-ink)}
+.focusbrand-editorial .fjg-post:hover .fjg-go svg,.focusbrand-editorial .fjg-post:focus-visible .fjg-go svg{stroke:var(--fjg-ink)}
+.focusbrand-editorial .fjg-row .fjg-title{transition:transform .8s var(--fjg-ease)}
+.focusbrand-editorial .fjg-row:hover .fjg-title,.focusbrand-editorial .fjg-row:focus-visible .fjg-title{transform:translateX(8px)}
+.focusbrand-editorial .fjg-peek{position:absolute;top:clamp(24px,2.2vw,32px);right:clamp(24px,2.2vw,32px);z-index:1;width:clamp(96px,9vw,132px);aspect-ratio:4/3;border-radius:12px;overflow:hidden;clip-path:inset(0 0 0 100% round 12px);transition:clip-path .8s var(--fjg-ease);pointer-events:none}
+.focusbrand-editorial .fjg-peek img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.2);transition:transform 1.2s var(--fjg-ease)}
+.focusbrand-editorial .fjg-row:hover .fjg-peek,.focusbrand-editorial .fjg-row:focus-visible .fjg-peek{clip-path:inset(0 0 0 0 round 12px)}
+.focusbrand-editorial .fjg-row:hover .fjg-peek img,.focusbrand-editorial .fjg-row:focus-visible .fjg-peek img{transform:scale(1)}
+.focusbrand-editorial .fjg-row .fjg-title,.focusbrand-editorial .fjg-row .fjg-text{position:relative;z-index:2;max-width:calc(100% - clamp(96px,9vw,132px) - 24px)}
+@media(hover:none){.focusbrand-editorial .fjg-peek{display:none}.focusbrand-editorial .fjg-row .fjg-title,.focusbrand-editorial .fjg-row .fjg-text{max-width:none}}
+@container(max-width:900px){.focusbrand-editorial .fjg-grid{grid-template-columns:1fr}.focusbrand-editorial .fjg-lead{grid-row:auto}}
+@container(max-width:620px){.focusbrand-editorial .fjg-peek{display:none}.focusbrand-editorial .fjg-row .fjg-title,.focusbrand-editorial .fjg-row .fjg-text{max-width:none}}
+@media(prefers-reduced-motion:reduce){.focusbrand-editorial .fjg-post,.focusbrand-editorial .fjg-post *,.focusbrand-editorial .fjg-post::after{transition:none!important;animation:none!important}.focusbrand-editorial .fjg-title,.focusbrand-editorial .fjg-cover img,.focusbrand-editorial .fjg-peek img{transform:none!important}}

@@ -1,0 +1,135 @@
+{
+  "format": "atlas.financial-evaluation-dataset/1",
+  "version": "independent-synthetic-2026-11-28/1",
+  "syntheticOnly": true,
+  "authorship": "New manually specified private-credit cases. Expected amounts were calculated independently before execution. None reproduces the public marketing illustrations or the original 170000/60000/110000 fixture.",
+  "scope": {
+    "tenantId": "phase2-tenant",
+    "investigationId": "phase2-investigation",
+    "lenderId": "synthetic-holder-ridge",
+    "currency": "USD",
+    "asOf": "2026-06-30",
+    "authorizedDocumentIds": ["phase2-doc-schedule", "phase2-doc-confirmation"]
+  },
+  "defaults": {
+    "borrowerId": "synthetic-borrower-elm",
+    "lenderId": "synthetic-holder-ridge",
+    "documentId": "phase2-doc-schedule",
+    "versionId": "phase2-doc-schedule-v1",
+    "amountKind": "outstanding_principal",
+    "amount": "84000.00",
+    "currency": "USD",
+    "share": "1",
+    "effectiveDate": "2026-01-01",
+    "state": "reviewed",
+    "obligationId": "synthetic-obligation-elm-a",
+    "positionId": "synthetic-position-elm-a",
+    "revision": 1,
+    "review": {"actorId": "synthetic-reviewer", "reason": "Accepted the explicitly authored synthetic source and identity classification for this independent evaluation."}
+  },
+  "cases": [
+    {
+      "id": "equal-amount-distinct-obligations",
+      "rationale": "84000 + 84000 = 168000; equal borrower and amount provide no duplicate identity.",
+      "records": [
+        {"id": "equal-a", "sourceText": "SYNTHETIC evaluation: Elm obligation A outstanding USD 84000.00; holder Ridge participation 1; effective 2026-01-01.", "facilityId": "synthetic-facility-a"},
+        {"id": "equal-b", "sourceText": "SYNTHETIC evaluation: Elm independent obligation B outstanding USD 84000.00; holder Ridge participation 1; effective 2026-01-01.", "obligationId": "synthetic-obligation-elm-b", "positionId": "synthetic-position-elm-b", "facilityId": "synthetic-facility-b"}
+      ],
+      "expected": {"gross": "168000.00", "duplicateExclusions": "0.00", "countedOnce": "168000.00", "obligations": 2, "positions": 2}
+    },
+    {
+      "id": "duplicate-partial-with-independent-borrower",
+      "rationale": "84000 x .375 = 31500 counted once despite two appearances; 84000 x .125 = 10500 distinct. Gross 31500+31500+10500=73500; excluded 31500; counted 42000.",
+      "records": [
+        {"id": "partial-a", "sourceText": "SYNTHETIC evaluation: Elm obligation A outstanding USD 84000.00; Ridge participation 0.375; effective 2026-01-01; facility A.", "share": "0.375", "facilityId": "synthetic-facility-a"},
+        {"id": "partial-a-copy", "sourceText": "SYNTHETIC confirmation: same Elm obligation A and Ridge position; USD 84000.00; participation 0.375; effective 2026-01-01; facility A.", "share": "0.375", "documentId": "phase2-doc-confirmation", "versionId": "phase2-doc-confirmation-v1", "facilityId": "synthetic-facility-a"},
+        {"id": "partial-b", "sourceText": "SYNTHETIC evaluation: Cedar independent obligation B outstanding USD 84000.00; Ridge participation 0.125; effective 2026-01-01; facility B.", "borrowerId": "synthetic-borrower-cedar", "obligationId": "synthetic-obligation-cedar-b", "positionId": "synthetic-position-cedar-b", "share": "0.125", "facilityId": "synthetic-facility-b"}
+      ],
+      "expected": {"gross": "73500.00", "duplicateExclusions": "31500.00", "countedOnce": "42000.00", "obligations": 2, "positions": 2}
+    },
+    {
+      "id": "conflicting-same-date-balance",
+      "rationale": "Reviewed identity agrees but principal differs by a cent; no balance is selected automatically.",
+      "records": [
+        {"id": "conflict-a", "sourceText": "SYNTHETIC source A: Elm outstanding USD 84000.00 on 2026-01-01; Ridge participation 1."},
+        {"id": "conflict-b", "sourceText": "SYNTHETIC source B: Elm outstanding USD 84000.01 on 2026-01-01; Ridge participation 1.", "amount": "84000.01"}
+      ],
+      "expected": {"error": "conflicting_obligation"}
+    },
+    {
+      "id": "inconsistent-effective-dates-no-amendment",
+      "rationale": "A later date alone is not explicit reviewed supersession; both accepted balances conflict.",
+      "records": [
+        {"id": "date-old", "sourceText": "SYNTHETIC source: Elm outstanding USD 84000.00 effective 2026-01-01; Ridge participation 1."},
+        {"id": "date-later", "sourceText": "SYNTHETIC source: Elm outstanding USD 80000.00 effective 2026-06-01; Ridge participation 1.", "amount": "80000.00", "effectiveDate": "2026-06-01"}
+      ],
+      "expected": {"error": "conflicting_obligation"}
+    },
+    {
+      "id": "explicit-amended-obligation",
+      "rationale": "Explicit reviewed June amendment replaces January principal. 80000 x .375 = 30000; old 31500 is superseded, not a duplicate deduction.",
+      "records": [
+        {"id": "amend-old", "sourceText": "SYNTHETIC agreement: Elm outstanding USD 84000.00; Ridge participation 0.375; effective 2026-01-01.", "share": "0.375"},
+        {"id": "amend-new", "sourceText": "SYNTHETIC amendment: Elm outstanding USD 80000.00 replaces old balance; Ridge participation 0.375; effective 2026-06-01.", "share": "0.375", "amount": "80000.00", "effectiveDate": "2026-06-01", "supersedes": "amend-old"}
+      ],
+      "expected": {"gross": "30000.00", "duplicateExclusions": "0.00", "countedOnce": "30000.00", "obligations": 1, "positions": 1}
+    },
+    {
+      "id": "future-effective-exclusion",
+      "rationale": "10000 x .5 = 5000 as of June; July's distinct 7000 is excluded before contributing.",
+      "records": [
+        {"id": "effective-now", "sourceText": "SYNTHETIC source: Elm outstanding USD 10000.00; Ridge participation 0.5; effective 2026-01-01.", "amount": "10000.00", "share": "0.5"},
+        {"id": "effective-future", "sourceText": "SYNTHETIC source: Elm distinct obligation outstanding USD 7000.00; Ridge participation 1; effective 2026-07-01.", "amount": "7000.00", "effectiveDate": "2026-07-01", "obligationId": "synthetic-obligation-elm-future", "positionId": "synthetic-position-elm-future"}
+      ],
+      "expected": {"gross": "5000.00", "duplicateExclusions": "0.00", "countedOnce": "5000.00", "obligations": 1, "positions": 1}
+    },
+    {
+      "id": "missing-source-record",
+      "rationale": "A financial assertion without its actual source passage fails closed.",
+      "records": [{"id": "missing-source", "sourceText": null}],
+      "expected": {"error": "invalid_evidence"}
+    },
+    {
+      "id": "missing-principal",
+      "rationale": "A reviewed missing principal is not zero.",
+      "records": [{"id": "missing-principal", "sourceText": "SYNTHETIC source: principal not supplied; Ridge participation 1; effective 2026-01-01.", "amount": null}],
+      "expected": {"error": "missing_balance"}
+    },
+    {
+      "id": "unauthorized-document",
+      "rationale": "A syntactically valid source outside the explicit document allowlist is rejected before scope filtering.",
+      "records": [{"id": "denied-document", "sourceText": "SYNTHETIC unauthorized source: Elm outstanding USD 84000.00; Ridge participation 1; effective 2027-01-01.", "documentId": "phase2-doc-denied", "versionId": "phase2-doc-denied-v1", "effectiveDate": "2027-01-01"}],
+      "expected": {"error": "unauthorized_record"}
+    },
+    {
+      "id": "overallocated-distinct-participations",
+      "rationale": ".7 + .4 exceeds one whole obligation; distinct positions cannot fabricate 110% participation.",
+      "records": [
+        {"id": "overallocation-a", "sourceText": "SYNTHETIC source: Elm outstanding USD 84000.00; Ridge first participation 0.7; effective 2026-01-01.", "share": "0.7"},
+        {"id": "overallocation-b", "sourceText": "SYNTHETIC source: Elm outstanding USD 84000.00; Ridge distinct participation 0.4; effective 2026-01-01.", "share": "0.4", "positionId": "synthetic-position-elm-excess"}
+      ],
+      "expected": {"error": "overallocated_participation"}
+    },
+    {
+      "id": "mixed-currency",
+      "rationale": "An EUR claim in the selected USD holder scope cannot be summed or converted implicitly.",
+      "records": [{"id": "eur-in-usd", "sourceText": "SYNTHETIC source: Elm outstanding EUR 84000.00; Ridge participation 1; effective 2026-01-01.", "currency": "EUR"}],
+      "expected": {"error": "mixed_currency"}
+    },
+    {
+      "id": "ties-to-even-per-position",
+      "rationale": "Each 0.03 x .5 = 0.015 rounds to 0.02. Two reviewed distinct halves therefore total 0.04 under the explicit per-position rule.",
+      "records": [
+        {"id": "round-half-a", "sourceText": "SYNTHETIC precision source: Elm principal USD 0.03; Ridge first participation 0.5; effective 2026-01-01.", "amount": "0.03", "share": "0.5"},
+        {"id": "round-half-b", "sourceText": "SYNTHETIC precision source: Elm principal USD 0.03; Ridge distinct second participation 0.5; effective 2026-01-01.", "amount": "0.03", "share": "0.5", "positionId": "synthetic-position-elm-half-b"}
+      ],
+      "expected": {"gross": "0.04", "duplicateExclusions": "0.00", "countedOnce": "0.04", "obligations": 1, "positions": 2}
+    },
+    {
+      "id": "unresolved-classification",
+      "rationale": "A supplied monetary fact still needs explicit economic identity review.",
+      "records": [{"id": "unreviewed", "sourceText": "SYNTHETIC unreviewed source: Elm principal USD 84000.00; Ridge participation 1; effective 2026-01-01.", "state": "unverified", "revision": 0, "review": null, "obligationId": null, "positionId": null}],
+      "expected": {"error": "unresolved_classification"}
+    }
+  ]
+}

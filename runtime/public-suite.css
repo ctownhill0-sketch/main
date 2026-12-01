@@ -1,0 +1,36 @@
+/* Asset skin around the actual Saro Suite composition. Source geometry in
+ * saro-suite-source.css and DOM/SVG provenance in docs/complete-site/. */
+.sw-public-suite{--token-9491309a-b268-4469-8d57-6daa35264023:#666666;--token-e74bb192-828a-4c9f-acc8-19214660ae49:#666666;--token-f2f8e273-19b0-4022-9fee-aa2a143a1702:#e4e4e4;--token-8a9a24be-cd43-4522-b4a2-6d2f0181d3a4:#666666;--token-ac298f79-332f-4a85-b019-f71987006725:#969696;--token-8de3ee36-bd3f-47c5-b0ea-ac74ca100a83:#666666;--token-150961c0-9259-4735-9342-d6f6e99876b9:#969696;color:#e4e4e4;font-family:var(--sw-font,"Host Grotesk",sans-serif);position:relative;isolation:isolate;width:100%;min-width:0}
+.sw-public-suite *{box-sizing:border-box;font-family:var(--sw-font,"Host Grotesk",sans-serif)!important}
+.sw-public-suite>.framer-bADnm{width:100%;max-width:none;margin:0;padding:0;background:none}
+.sw-public-suite .framer-1vwvrhn{padding:0!important;background:transparent!important;width:100%}
+.sw-public-suite .framer-8tdywm{padding:0!important;max-width:1080px!important;width:100%}
+.sw-public-suite [data-framer-name="Header Row"]{margin-bottom:0}
+.sw-public-suite [data-framer-name="Header Row"] h2{font:400 clamp(30px,3.1vw,42px)/1.12 var(--sw-font,"Host Grotesk",sans-serif)!important;letter-spacing:-.03em!important;color:#e4e4e4!important;max-width:17ch;text-wrap:balance}
+.sw-public-suite [data-framer-name="Header Row"] [data-framer-name="Text"] p{font-size:16px!important;line-height:1.6!important;color:#f1f1f1!important;max-width:52ch}
+.sw-public-suite [data-suite-card]{background:#151515!important;border-radius:12px!important;outline:1px solid #ffffff1a;outline-offset:-1px;transition:outline-color 200ms cubic-bezier(.44,0,.56,1);text-decoration:none!important;color:#e4e4e4}
+.sw-public-suite [data-suite-card]:hover{outline-color:#ffffff70}
+.sw-public-suite [data-suite-card]:focus-visible,.sw-suite-directions a:focus-visible,.sw-suite-industries a:focus-visible{outline:2px solid #e4e4e4;outline-offset:4px}
+.sw-public-suite [data-suite-card] [data-framer-name="Copy"] [data-framer-name="Title Row"] :is(h3,p),.sw-public-suite [data-suite-card] [data-framer-name="Copy"]>div:first-child :is(h3,p):first-child{color:#e4e4e4!important}
+.sw-public-suite [data-suite-card] [data-framer-name="Copy"]>div:last-child p{color:#f1f1f1!important;font-size:14px!important;line-height:1.5!important}
+.sw-public-suite [data-suite-card] [data-framer-name="Stage"]{pointer-events:none}
+.sw-suite-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.sw-suite-directions{margin-top:24px;display:flex;gap:40px;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #ffffff1a;padding-bottom:38px}
+.sw-suite-directions>p{font-size:12px;color:#d2d2d2;line-height:1.6;max-width:62ch;margin:0!important}
+.sw-suite-directions>div{display:flex;flex-direction:column;gap:14px;flex:none}
+.sw-suite-directions a{display:flex;justify-content:space-between;gap:20px;font-size:12px;color:#e4e4e4;text-decoration:none;min-height:28px;align-items:center}
+.sw-suite-directions svg{width:17px;height:17px;flex:none}
+.sw-suite-industries{padding-top:38px}
+.sw-suite-industries h3{font-size:25px;font-weight:400;line-height:1.25;letter-spacing:-.02em;margin:0 0 24px}
+.sw-suite-industries nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px}
+.sw-suite-industries a{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:58px;border-top:1px solid #ffffff25;color:#e4e4e4;text-decoration:none;font-size:14px}
+.sw-suite-industries svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
+.sw-suite-industries>p{font-size:11px;line-height:1.5;color:#d2d2d2;margin:20px 0 0!important}
+@media(max-width:809px){.sw-public-suite [data-framer-name="Header Row"]{gap:24px}.sw-public-suite [data-framer-name="Header Row"] h2{max-width:19ch}.sw-suite-directions{flex-direction:column;gap:22px}.sw-suite-industries nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}}
+@media(max-width:479px){.sw-public-suite [data-suite-card] [data-framer-name="Copy"]{padding:0!important}.sw-suite-industries nav{grid-template-columns:1fr}.sw-suite-industries h3{font-size:24px}.sw-suite-directions>div{width:100%}}
+@media(prefers-reduced-motion:reduce){.sw-public-suite *{transition:none!important;animation:none!important}}
+/* Actual source-stage UI tokens use the public monochrome palette. Photos are outside this selector. */
+.sw-public-suite{--token-508d8289-25ef-4942-8ace-93b0f73882a7:#151515;--token-ad88ec39-610d-4049-b505-52d900326a21:#171717;--token-dc5d3ffd-db03-41bd-8265-f8668ab12f72:#111;--token-3e5e4f46-604f-47d9-b943-35de2c6526b5:#1c1c1c;--token-50b965f8-3dd0-4b5b-954b-00ae647dc9a4:#f1f1f1;--token-c7ef41f1-c7e2-4a37-bfcb-9740cdd2a18c:#a8a8a8;--token-bdcd5add-4d55-4d64-bedd-a5b4a92cf17a:#303030}
+.sw-public-suite [data-framer-name="Stage"]{background-color:#111!important;color:#f1f1f1}
+.sw-public-suite [data-framer-name="Stage"] .framer-text{color:#f1f1f1!important;--framer-text-color:#f1f1f1!important}
+.sw-public-suite .framer-dVspo{background:#1c1c1c!important;color:#f1f1f1!important}

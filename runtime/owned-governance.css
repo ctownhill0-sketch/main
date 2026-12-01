@@ -1,0 +1,19 @@
+/* Actual Lumora Security Pillars geometry, scoped to the Asset public skin.
+ * Source rules are retained in docs/owned-templates/lumora-security-pillars.original.css.
+ * Public adaptation replaces foreign tokens/fonts with monochrome Host Grotesk.
+ */
+.owned-governance.sw-section{padding:72px 0;max-width:none;background:#0b0b0b}
+.owned-governance{--21h8s6:#e4e4e4;--1m6trwb:0;--pgex8v:1.5;color:#e4e4e4;font-family:"Host Grotesk",sans-serif}
+.owned-governance .owned-governance-heading{max-width:650px;margin-bottom:32px}
+.owned-governance .owned-governance-heading h2{font-size:clamp(28px,3.5vw,42px);line-height:1.12;font-weight:400;letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
+.owned-governance .owned-governance-heading p{font-size:18px;line-height:1.5;color:#b9b9b9;margin:0;max-width:58ch}
+.owned-governance .framer-v4907q{height:min-content;z-index:1;flex-flow:column;flex:none;place-content:center flex-start;align-items:center;gap:36px;width:100%;padding:0;display:flex;position:relative}
+.owned-governance .framer-18civer{max-width:1040px;height:min-content;flex:none;grid-template-rows:repeat(1,minmax(0,1fr));grid-template-columns:repeat(2,minmax(260px,1fr));grid-auto-rows:minmax(0,1fr);justify-content:center;gap:16px;width:100%;padding:0;display:grid;position:relative}
+.owned-governance :is(.framer-1p7hkxv,.framer-1xnri11,.framer-12v0tex,.framer-1f59vf2){background-color:#0b0b0b;border:1px solid #333;border-radius:16px;min-width:0;height:100%;flex-flow:column;flex:none;place-content:flex-start;place-self:start;align-items:flex-start;gap:12px;width:100%;padding:24px;display:flex;position:relative}
+.owned-governance :is(.framer-jqag9w,.framer-1qtlhwa,.framer-1umziyl,.framer-2jy99q){background-color:#242424;border-radius:10px;flex-flow:row;flex:none;place-content:center;align-items:center;gap:0;width:40px;height:40px;padding:0;display:flex;position:relative}
+.owned-governance :is(.framer-4l7fju,.framer-mdv37w,.framer-i9dodu,.framer-718ryx){flex:none;width:20px;height:20px;position:relative}
+.owned-governance :is(.framer-16zcvkd,.framer-1ozk2au,.framer-cqt1e0,.framer-1m3d300,.framer-1p9jbui,.framer-1kz6zac,.framer-a3hlb0,.framer-bvsaeq){white-space:normal;overflow-wrap:break-word;flex:none;width:100%;height:auto;position:relative}
+.owned-governance h3.framer-text{font-family:inherit;font-size:24px;line-height:1.2;font-weight:400;letter-spacing:-.01em;color:#e4e4e4;margin:0;text-wrap:balance}
+.owned-governance p.framer-text{font-family:inherit;font-size:16px;line-height:1.5;font-weight:400;letter-spacing:0;color:#b9b9b9;margin:0;max-width:65ch}
+.owned-governance ::selection{background:#e4e4e4;color:#0b0b0b}
+@media(max-width:639px){.owned-governance .framer-18civer{grid-template-columns:repeat(1,minmax(0,1fr))}.owned-governance .owned-governance-heading p{font-size:16px}.owned-governance h3.framer-text{font-size:21px}}

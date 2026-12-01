@@ -1,0 +1,57 @@
+/* Original Asset Showcase paints/crops/moves all five composites. These small
+ * HTML surfaces replace baked-in template claims inside the same white UI.
+ * Native text remains responsive; original raster/landscape pixels unchanged. */
+[data-asset-intelligence] .framer-tx3rvy{container-type:inline-size}
+[data-asset-intelligence] .asi-demo{z-index:2;position:absolute;box-sizing:border-box;background:#e4e4e4;color:#0b0b0b;font-family:"Host Grotesk",sans-serif;overflow:hidden;font-size:clamp(11px,2.4cqw,13px);line-height:1.35;border-radius:2px;box-shadow:none;padding:5.5%;display:flex;flex-direction:column;gap:3cqw;left:15.5%;top:15.5%;width:69.2%;height:68.5%}
+[data-asset-intelligence] .asi-demo *{box-sizing:border-box;min-width:0}
+[data-asset-intelligence] .asi-demo-title{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:20px;flex:none}
+[data-asset-intelligence] .asi-demo-title>strong{font-size:clamp(12px,3cqw,16px);font-weight:500;letter-spacing:-.02em;border-left:2px solid #bebebe;padding-left:10px}
+[data-asset-intelligence] .asi-demo-title>span{font-size:clamp(9px,1.8cqw,10px);color:#d2d2d2;text-align:right}
+[data-asset-intelligence] .asi-demo-row{background:#fff;padding:3.5% 5%;border-radius:3px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex:1;min-height:0}
+[data-asset-intelligence] .asi-demo-row>div{display:flex;flex-direction:column;gap:5px}
+[data-asset-intelligence] .asi-demo-row strong{font-size:clamp(12px,3cqw,16px);line-height:1.2;font-weight:500;letter-spacing:-.02em}
+[data-asset-intelligence] .asi-demo-row span{font-size:clamp(10px,2.2cqw,12px);color:#d2d2d2;line-height:1.35}
+[data-asset-intelligence] .asi-demo-row small{font-size:clamp(9px,1.8cqw,10px);background:#e4e4e4;border-radius:20px;padding:7px 9px;flex:none;color:#a8a8a8}
+[data-asset-intelligence] .asi-demo-1{left:18.5%;top:25%;width:63%;height:50%;padding:0;background:transparent;overflow:visible;gap:2cqw}
+[data-asset-intelligence] .asi-reconciliation-row{display:flex;flex-direction:column;gap:2cqw;height:100%}
+[data-asset-intelligence] .asi-demo-1 .asi-demo-row{padding:3% 5%;border-radius:3px;background:#e4e4e4}
+[data-asset-intelligence] .asi-demo-1 .asi-demo-row span{font-size:clamp(16px,4cqw,22px);color:#a8a8a8;font-variant-numeric:tabular-nums}
+[data-asset-intelligence] .asi-demo-1 .asi-demo-row strong{font-size:clamp(11px,2.5cqw,14px)}
+[data-asset-intelligence] .asi-demo-caption{font-size:clamp(9px,2cqw,11px);background:#e4e4e4;margin:0;padding:8px;border-radius:2px;text-align:center}
+[data-asset-intelligence] .asi-demo-2,[data-asset-intelligence] .asi-demo-4{left:14.5%;top:17%;width:69.2%;height:83%;padding:5.5%;gap:3cqw}
+[data-asset-intelligence] .asi-demo-2 .asi-demo-row{padding:4% 5%}
+[data-asset-intelligence] .asi-demo-link{color:#0b0b0b!important;text-decoration:none;display:flex;justify-content:space-between;align-items:center;font-size:clamp(10px,2.4cqw,13px);min-height:24px;flex:none}
+[data-asset-intelligence] .asi-demo-3{left:18.5%;top:15.2%;width:63%;height:69.5%;padding:0;background:transparent;overflow:visible;gap:2cqw}
+[data-asset-intelligence] .asi-analyst-card{display:flex;flex-direction:column;gap:2cqw;flex:1;background:#e4e4e4;padding:6%;border-radius:2px}
+[data-asset-intelligence] .asi-analyst-card h3{font-size:clamp(12px,3cqw,16px);font-weight:500;letter-spacing:-.02em;line-height:1.2;margin:0}
+[data-asset-intelligence] .asi-analyst-card p{font-size:clamp(10px,2.2cqw,12px);margin:0;color:#d2d2d2}
+[data-asset-intelligence] .asi-analyst-skeleton{display:flex;flex-direction:column;gap:5px;margin:0}
+[data-asset-intelligence] .asi-analyst-skeleton span{background:#e4e4e4;width:100%;height:6px;border-radius:3px}
+[data-asset-intelligence] .asi-analyst-skeleton span:last-child{width:58%}
+[data-asset-intelligence] .asi-analyst-prompt{padding:6%;display:flex;flex-direction:column;gap:6px;background:#e4e4e4;border-radius:2px;min-height:0;flex:none}
+[data-asset-intelligence] .asi-analyst-prompt strong{font-size:clamp(11px,2.6cqw,14px);font-weight:500}
+[data-asset-intelligence] .asi-analyst-prompt>span{color:#d2d2d2;font-size:clamp(9px,2cqw,11px)}
+[data-asset-intelligence] .asi-analyst-prompt a{color:#a8a8a8!important;font-size:clamp(10px,2.2cqw,12px);text-decoration:none;display:flex;justify-content:space-between;min-height:20px;align-items:center}
+[data-asset-intelligence] .asi-source-types{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;flex:none}
+[data-asset-intelligence] .asi-source-types span{padding:3cqw 0;background:#fff;text-align:center;font-size:clamp(10px,2.3cqw,13px);border:1px solid #e4e4e4;border-radius:3px}
+[data-asset-intelligence] .asi-demo-4 .asi-demo-row{padding:3% 5%}
+[data-asset-intelligence] :focus-visible{outline:2px solid #e4e4e4;outline-offset:4px}
+[data-asset-intelligence] .asi-demo a:focus-visible{outline-color:#666666;outline-offset:2px}
+@media(max-width:809.98px){[data-asset-intelligence] .asi-demo{gap:2cqw;padding:5%}[data-asset-intelligence] .asi-demo-1,[data-asset-intelligence] .asi-demo-3{padding:0}[data-asset-intelligence] .asi-demo-title>strong{padding-left:6px}[data-asset-intelligence] .asi-demo-row>div{gap:3px}[data-asset-intelligence] .asi-demo-row small{padding:4px 6px}[data-asset-intelligence] .asi-demo-2 .asi-demo-row{padding:3% 5%}}
+@media(max-width:359px){[data-asset-intelligence] .asi-demo-title>span{max-width:45px}[data-asset-intelligence] .asi-demo-row{gap:5px}[data-asset-intelligence] .asi-demo-row small{padding:3px 4px;font-size:8px}[data-asset-intelligence] .asi-demo-row span{font-size:9px}[data-asset-intelligence] .asi-demo-1 .asi-demo-row span{font-size:16px}[data-asset-intelligence] .asi-demo-2 .asi-demo-row strong,[data-asset-intelligence] .asi-demo-4 .asi-demo-row strong{font-size:11px}[data-asset-intelligence] .asi-demo-caption{font-size:8px;padding:5px}}
+[data-asset-intelligence] .asi-demo-4{padding:4%;gap:2cqw}
+[data-asset-intelligence] .asi-demo-4 .asi-source-types span{padding:8px 0}
+[data-asset-intelligence] .asi-demo-4 .asi-demo-row{padding:3px 8px}
+@media(max-width:809.98px){[data-asset-intelligence] .asi-demo-0{padding:4%;gap:1.4cqw}[data-asset-intelligence] .asi-demo-0 .asi-demo-row{padding:2px 8px}[data-asset-intelligence] .asi-demo-2{padding:4%;gap:1.5cqw}[data-asset-intelligence] .asi-demo-2 .asi-demo-row{padding:2px 8px}[data-asset-intelligence] .asi-demo-4 .asi-source-types span{padding:6px 0}[data-asset-intelligence] .asi-demo-4 .asi-demo-row>div{gap:1px}[data-asset-intelligence] .asi-demo-4 .asi-demo-row strong{font-size:11px}[data-asset-intelligence] .asi-demo-4 .asi-demo-row span{font-size:9px}}
+@media(max-width:359px){[data-asset-intelligence] .asi-demo-0 .asi-demo-row small{display:none}[data-asset-intelligence] .asi-demo-0 .asi-demo-title>strong{font-size:11px}[data-asset-intelligence] .asi-demo-0 .asi-demo-row strong,[data-asset-intelligence] .asi-demo-2 .asi-demo-row strong{font-size:11px}[data-asset-intelligence] .asi-demo-0 .asi-demo-row>div,[data-asset-intelligence] .asi-demo-2 .asi-demo-row>div{gap:1px}[data-asset-intelligence] .asi-demo-1 .asi-demo-row{padding:1px 8px}[data-asset-intelligence] .asi-demo-1 .asi-demo-row>div{gap:0}[data-asset-intelligence] .asi-demo-1 .asi-demo-row strong{font-size:10px;line-height:1.2}[data-asset-intelligence] .asi-demo-1 .asi-demo-row span{font-size:14px;line-height:1.2}[data-asset-intelligence] .asi-analyst-card{padding:5%;gap:1.4cqw}[data-asset-intelligence] .asi-analyst-card h3{font-size:11px}[data-asset-intelligence] .asi-analyst-card>p{display:none}[data-asset-intelligence] .asi-analyst-skeleton{gap:3px}[data-asset-intelligence] .asi-analyst-skeleton span{height:4px}[data-asset-intelligence] .asi-analyst-prompt{padding:5%;gap:3px}[data-asset-intelligence] .asi-analyst-prompt strong{font-size:10px}[data-asset-intelligence] .asi-analyst-prompt>span{font-size:8px}[data-asset-intelligence] .asi-analyst-prompt a{font-size:9px;min-height:16px}[data-asset-intelligence] .asi-demo-4 .asi-source-types span{font-size:9px;padding:4px 0}[data-asset-intelligence] .asi-demo-4 .asi-demo-row{padding:2px 8px}[data-asset-intelligence] .asi-demo-4 .asi-demo-row strong{font-size:10px;line-height:1.2}[data-asset-intelligence] .asi-demo-4 .asi-demo-row span{font-size:8px;line-height:1.2}}
+/* The authored interface overlays become dark; original golden image assets stay untouched. */
+[data-asset-intelligence] .asi-demo,[data-asset-intelligence] .asi-analyst-card,[data-asset-intelligence] .asi-analyst-prompt{background:#111;color:#f1f1f1}
+[data-asset-intelligence] .asi-demo-row,[data-asset-intelligence] .asi-demo-1 .asi-demo-row,[data-asset-intelligence] .asi-source-types span{background:#1c1c1c;border-color:#303030;color:#f1f1f1}
+[data-asset-intelligence] .asi-demo-row span,[data-asset-intelligence] .asi-demo-title>span,[data-asset-intelligence] .asi-analyst-card p,[data-asset-intelligence] .asi-analyst-prompt>span{color:#a8a8a8}
+[data-asset-intelligence] .asi-demo-row small,[data-asset-intelligence] .asi-demo-caption{background:#171717;color:#f1f1f1}
+[data-asset-intelligence] .asi-demo-link,[data-asset-intelligence] .asi-analyst-prompt a{color:#f1f1f1!important}
+[data-asset-intelligence] .asi-demo-1,[data-asset-intelligence] .asi-demo-3{background:transparent}
+/* 19 Nov 2026 legibility: raise the miniature panel's floors from 9-10px to 11px. */
+[data-asset-intelligence] .asi-demo-title>span,[data-asset-intelligence] .asi-demo-row small{font-size:clamp(11px,1.8cqw,12px)}
+[data-asset-intelligence] .asi-demo-row span{font-size:clamp(11px,2.2cqw,12px)}
+@media(max-width:600px){[data-asset-intelligence] .asi-demo-row small{padding:4px 7px}[data-asset-intelligence] .asi-demo-row{gap:6px}}

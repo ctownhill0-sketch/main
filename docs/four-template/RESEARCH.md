@@ -1,0 +1,9 @@
+# Source research and scope
+
+17 November 2026. The owner briefly skipped Platform, then supplied its archive and asked to continue the full request. Platform is included; the actual supplied sources are Platform, Accrue Pro, Strand, Focus Brand Studio and Slate. The full owner directive is retained separately.
+
+Actual local bytes and runtime inspection govern implementation, not marketplace descriptions. [Platform](https://www.framer.com/marketplace/templates/platform/) describes modular layout, video and micro-interactions; [Accrue Pro](https://www.framer.com/marketplace/templates/accrue-pro/) describes financial SaaS marketing; [Strand](https://www.framer.com/marketplace/templates/strand/) identifies three feature-page variants, CMS structures and customizable WebGL. The actual Strand GLSL was found in the ZIP. Focusbrand’s live URL was unavailable through the web tool; its actual archive identifies an agency, which is inspected locally rather than inventing SaaS features.
+
+Marketplace listings link to [Framer Community Terms](https://www.framer.com/legal/community-terms), whose paid-content section describes single-project use and modification. The owner states these templates were acquired for STONEWARD. Work stays within this project; no purchase or redistribution permission is inferred. Raw archives and complete original template engines remain confined to local development references. No claim of an independent license/legal audit is made. Original notices remain in preserved source.
+
+UI Skills Root selected actual fixing-motion-performance guidance saved in artifacts/four-template-20261117/ui-guidance.md. Impeccable’s existing project context and craft-floor inform readable composition, source continuity and actual screenshot review. No new animation library, old MCP connection, hook repair or skill reinstall is used.

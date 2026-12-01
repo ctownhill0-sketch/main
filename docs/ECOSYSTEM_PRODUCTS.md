@@ -1,0 +1,70 @@
+# Meridian, Aegis, Strata and Nexus interactive workspaces
+
+These four dedicated experiences extend the approved Asset public website. They use Host Grotesk, Asset's dark neutral surfaces, restrained spacing and existing green-neutral analytical tones. They are authored HTML plus small native browser modules. They do not load a foreign Framer runtime, restore the archived application or offer a financial service.
+
+## Files and integration contract
+
+| File | Responsibility |
+| --- | --- |
+| `lib/product-experiences.mjs` | `renderMeridianExperience()`, `renderAegisExperience()`, `renderStrataExperience()` and `renderNexusExperience({compact?: boolean})`; complete initial HTML, disclosures, controls and textual alternatives. |
+| `runtime/product-experiences.css` | Scoped `ep-*` source layout adapters, Asset integration, responsive presentation, focus and reduced-motion styling. |
+| `runtime/product-experiences.js` | One initializer per `data-product-experience` root; native selection, inspectors, review transitions, local history and calculations. Imports only `/content/product-samples.mjs`. |
+| `content/product-samples.mjs` | Explicitly fictional workshop records, source-derived motion configuration and pure state/calculation functions. No production market, chain or institutional records. |
+| `tests/product-experiences.test.mjs` | Seven meaningful tests of state transitions, record consistency, arithmetic, planned-layer references and server-rendered disclosure/control contracts. |
+
+Serve the CSS once, the browser script as a module and the sample-data module explicitly. Renderers are used at `/products/meridian`, `/products/aegis`, `/products/strata` and `/products/nexus`; Nexus also accepts `{compact:true}` for the Platform presentation. Each root remains isolated, so a reset affects that experience alone. The initial content and explanations are available before JavaScript; state changes require JavaScript. No package, build tool, external script or network dependency was added.
+
+## Original code reuse, with exact source evidence
+
+The actual supplied exports were inspected under `artifacts/buildout/sources/`, read-only. These are generated HTML/CSS and compiled Framer modules, not an editable application component library. The source CSS declarations below were transferred to scoped local selectors. DOM roles were adapted to semantic native controls. Financial data, graph geometry and workflow state logic are new implementations and are not claimed to be original Saro/Verity product code.
+
+| Source and original file | Original selector / structure | Destination and actual reuse | Adaptation and dependencies |
+| --- | --- | --- | --- |
+| Saro `index.html` | `.framer-bADnm .framer-10of9ey` / Product Tour → Body | `.ep-source-body`: original row flex composition, relative positioning, intrinsic height, full width and layout declarations. Used for Aegis queue and inspection stage. | Original 64px gap is overridden to zero for one continuous Asset workspace; original 1136px maximum is bounded by the public page. No Framer layout engine is needed for these native CSS properties. |
+| Saro `index.html` | `.framer-bADnm .framer-1563cyh` / Nav Column | `.ep-source-rail`: original column flex flow, stretched alignment, 240px rail, zero gap, intrinsic relative layout. | Asset neutral background, dividers and native queue buttons replace source feature navigation; rail becomes a row/tablet and a list/mobile. |
+| Saro `index.html` | `.framer-bADnm .framer-wm2syk` / Cards stage | `.ep-source-stage`: original flexible column stage, `flex:1 0 0`, relative position and `width:1px` flex sizing. | The original 40px gap is removed inside the contiguous inspector/review composition. The source card contents and marketing claims are excluded. |
+| Verity `index.html` | `.framer-qO9bq .framer-4liotu` / Dashboard → Header/Chart | `.ep-ver-dashboard`: original column flex hierarchy, intrinsic sizing, relative layout, overflow clipping, gap and padding declarations; `.ep-ver-dashboard-header` reuses original `.framer-1j649jm` row header layout. Used for Meridian's sample token composition. | Asset colors replace Framer color tokens. Source permanent `will-change`, pseudo-border variables and broad shadow are excluded; one local border provides separation. The source chart is replaced by deterministic abstract-unit bars, explicitly a new visualization. |
+| Verity `index.html` | `.framer-qO9bq .framer-1qfcn7x` / Story tabs | `.ep-nexus-products`: original horizontal flex sequence, 8px gap, full width, intrinsic height, relative positioning and overflow behavior. | Six native product buttons replace template story tabs; mobile wraps for direct touch access. Native pressed states and architecture updates are new code. |
+| Saro `assets/framerusercontent.com/sites/1dcYqWPMw3x6WmllS0dr8n/toplevel-deps.ByDNKtUw.mjs` | Navigation configuration `kl={delay:0,duration:.2,ease:[.44,0,.56,1],type:\`tween\`}` | The exact configuration values are transferred into `sourceMotion.saro` and consumed to set local CSS state-transition duration/ease. | Source navigation component/runtime is not imported. Background and text transitions use the copied timing vocabulary. |
+| Verity `assets/framerusercontent.com/sites/7lub3nG3yElnEd1hN8WT7n/-9N_4_F-puUpwdEKjiFSEw22CYB2svt1phzdQKwgL0s.01Ao-_bw.mjs` | Request card Choices configuration `zo={delay:0,duration:.3,ease:[.22,1,.36,1],type:\`tween\`}` | Exact configuration values in `sourceMotion.verity` drive bounded native selection transitions and CSS layer transitions. | The native 4px travel/nonzero initial opacity is a reconstruction using that source timing. Source `Po`/Choices opacity variants depend on compiled Framer/React runtime and are excluded. Active animations cancel if reduced motion is enabled; no loop or background timer is used. |
+
+Source SHA-256 values:
+
+- Saro `index.html`: `40e3d60439216be94dd4ac86f94b134ded0098e32b668c35f59121ef10bec9a6`.
+- Verity `index.html`: `2c0a19572fefd6ccbbb6269b1f4be149766b9f042fddd8a44213d54a05821c01`.
+- Saro motion module: `a43d7fd31ca1050fdea0f6fd61997e0f4a13ce1dee57c440af643885073f501d`.
+- Verity motion module: `7c1d4285ef5027cd34a7fe0f925b0eefd666af94060da23e332da5f64c1b2b01`.
+
+Ignored `artifacts/ecosystem-products/source-layout.json` retains each exact original CSS declaration block, original selector, byte offset, file hash and destination. `source-motion.json` retains exact original configuration anchors and module hashes. This is direct CSS/configuration reuse with an adapted native structure. It is not a claim that the original interactive dashboard, complete source component or Framer runtime was ported.
+
+## Source visual comparison and its limits
+
+The supplied source was also opened locally with JavaScript disabled and every non-file request aborted. Original static targets were captured in `artifacts/ecosystem-products/source-visual.json`. Their source entrance states produced blank initial captures, so these initial images are retained as failed visual evidence, not represented as a successful comparison. A second inspection exposed nonopaque entrance nodes solely for review; `source-visual-revealed.json` records that alteration explicitly. The Verity Dashboard capture was opened and compared with Meridian: the source compact Header/Chart column is retained as a native Header/composition stage, with Asset colors and new unit bars replacing the source's invented telemetry. The altered Saro capture remains incomplete in its upper region and cannot establish full visual fidelity. Saro's rail/stage transfer is supported by the exact inspected DOM/CSS and tested destination layout; root source/live-reference review is separate. No successful execution of either foreign runtime is claimed by these static captures.
+
+## What the new interactions actually do
+
+**Meridian — future platform, in development.** Two clearly invented sample networks change the role labels, relationships, record inspector and token composition. Selecting a wallet/custody/registry/credit/settlement role highlights connected paths and opens its associated context. Context controls select tokenized-asset, custody and provenance records; the provenance view highlights the stated three-role path. All identifiers begin `ROLE-`; none are valid chain addresses. The graph has a relationship-list alternative, and narrow screens show native role controls. Composition is 60/25/15 versus 35/45/20 abstract units, always totaling 100. Cash-token units illustrate a stablecoin-style category without price, peg, reserves, valuation or balance claims. There is no wallet connection, transaction, query, transfer or feed.
+
+**Aegis — experimental, in development.** A category filter changes the visible queue and preserves a visible selected alert. Each alert contains its detection condition, significance, sample relationships/counts, invented worksheet references, unresolved questions and suggested human review. Each alert retains an independent local review state. Allowed transitions are Open → In review → Evidence requested → In review → Review recorded, with reopening available. Recording a review does not clear a risk or resolve missing evidence. The reverse-chronological activity history records actual local actions with sequence numbers, without fabricated event timestamps, external delivery or named personnel.
+
+**Strata — future concept.** Senior debt, subordinated debt and equity controls change the full instrument inspector, including entity, obligation, collateral assumptions, facility terms, guarantee boundary, covenant boundary, refinancing dependency, source worksheet and limitations. A range input changes the available pool and recomputes the priority waterfall. The fictional capital structure is 55/25/20 abstract units and has no association with the canonical Atlas examples. For decline `d` bounded to 0–100%, the available pool is `100 × (1 − d/100)`. Allocate up to 55 to senior debt, then up to 25 to subordinated debt, then up to 20 to equity. At 30% decline the allocations are 55/15/0 and shortfalls 0/10/20. This conserves the available pool and assumes no interest, fees, enforcement costs, timing effects, refinancing or legal complexity. It is arithmetic education, not a recovery forecast or credit decision.
+
+**Nexus — planned infrastructure.** Six product controls change the highlighted conceptual layers and product status. Ten layer controls inspect entities/funds, assets/instruments, ownership, obligations, evidence, permissions, institutional identity, analytical workflows, transaction context and future APIs. Disconnected layers remain selectable and explicitly describe their relation to the selected concept. A textual alternative lists every selected relationship. The future API inspector states that no endpoint, integration, credential or delivery commitment exists. No actual shared institutional network or operational data model is claimed.
+
+## Accessibility, boundaries and actual verification
+
+Native buttons, select and range controls provide keyboard/touch access. Selection uses `aria-pressed`; live status text describes changed state, and all controls have visible focus styling. The active controls remain in the DOM during inspector updates. Aegis moves focus to the next available review action when a used action becomes disabled. There are no custom modal, drag-only, hover-only or keyboard-trap interactions. Reduced motion suppresses both CSS transitions and the owned native animations, including a preference change while an animation is active.
+
+The actual UI Skills Root, project Impeccable context, accessibility guidance and `reference/craft-floor.md` were read. This is an extension of the existing Asset visual world, with no design-system replacement.
+
+Validation completed for these files:
+
+- `node --check` passed for the renderer, sample-data module and browser module.
+- `node --test tests/product-experiences.test.mjs`: seven tests passed.
+- Isolated Chromium fixtures included the actual `runtime/public-site.css`, the new stylesheet and the supplied Host Grotesk. Twenty captures (four experiences × 1440/1024/768/390/320) had no horizontal overflow. Twelve interaction checks passed, with no recorded console, page or external-request errors.
+- Actual 1440px and 390px screenshots for all four experiences were opened and reviewed for readable type, contrast, wrapping, graph/list treatment and layout. The Meridian mobile SVG is replaced by a usable native role list. The Aegis light action has dark text, and capital-stack and architecture selections remain legible.
+- Computed styles on the actual integrated `http://127.0.0.1:3000/products/{meridian,aegis,strata,nexus}` pages confirmed all four roots present. Aegis Begin review uses `rgb(19,34,23)` on `rgb(220,229,223)`; Meridian and Nexus product selections use white on `rgb(37,48,42)`; Strata's selection uses light text on `rgb(52,70,58)`.
+
+The first fixture run had two real failures: inherited `svg{display:block}` overrode the narrow graph fallback, and an already-running native animation survived a reduced-motion preference change. Both were corrected, and the complete twenty-view/twelve-interaction fixture run was repeated successfully. The first report is retained at `artifacts/ecosystem-products/verification-first.json`; the corrected report is `verification.json`. Screenshots are `{product}-{width}.png`; the reproducible fixture runner is `review.mjs` in the same ignored directory.
+
+These isolated checks and computed-style observations do not replace full-site verification. The root build/test/browser reports cover integration, public routes, homepage preservation and transport confinement. No Safari/Firefox, physical device or screen-reader conformance is asserted here. No backend, persistent storage, model invocation, real evidence ingestion, identity verification, trading, custody, payment, settlement, monitoring service or external API was added.

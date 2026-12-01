@@ -1,0 +1,2 @@
+# PDF fixtures are binary artifacts; preserve their byte-exact cross-reference data.
+*.pdf binary

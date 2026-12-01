@@ -1,0 +1,5 @@
+/* Dreelio's actual 24px feature symbols; role labels carry their accessible name.
+ * Keep the source 1.5px path stroke and make its palette variables monochrome.
+ * This narrow scope preserves the existing role layout and all workflow behavior.
+ */
+.sw-wf-roles>button[data-wf-action="ROLE"]>.sw-owned-workforce-icon{--21h8s6:currentColor;--1m6trwb:0;--pgex8v:1.5;display:block;flex:none;width:24px;height:24px;color:inherit}

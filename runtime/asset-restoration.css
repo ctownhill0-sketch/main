@@ -1,0 +1,39 @@
+/* These are narrow truthfulness/accessibility adaptations. The restored
+   sections retain the supplied Asset Home and component CSS. */
+[data-asset-restoration] { scroll-margin-top: 100px; }
+[data-asset-restoration] :focus-visible { outline: 2px solid #E4E4E4; outline-offset: 5px; }
+[data-asset-restoration="reviews"] .framer-bqos1f img { object-fit: contain !important; }
+[data-asset-restoration="reviews"] .sw-principle-card-link{display:block;height:100%;color:inherit;text-decoration:none!important;outline:1px solid transparent;outline-offset:-1px;border-radius:2px;transition:outline-color 180ms cubic-bezier(.44,0,.56,1)}
+[data-asset-restoration="reviews"] .sw-principle-card-link:hover{outline-color:#ffffff50}
+[data-asset-restoration="reviews"] .sw-principle-card-link:focus-visible{outline:2px solid #e4e4e4;outline-offset:-2px}
+[data-asset-restoration="reviews"] .framer-xwtxa1,[data-asset-restoration="compliance"] .framer-1wst0ei{background:#b8b8b8!important}
+[data-asset-restoration="compliance"] .framer-94ri62 img { object-fit: contain !important; }
+[data-asset-restoration="pricing"] .asset-engagement-context { margin: 0; color: rgba(255,255,255,.7); font-family: "Host Grotesk",sans-serif; font-size: 14px; line-height: 1.5; }
+[data-asset-restoration="pricing"] .framer-6jgtg { min-height: 26px; width: 100%; }
+[data-asset-restoration="pricing"] .framer-1oae3fa,
+[data-asset-restoration="pricing"] .framer-iers0u { height: auto; min-height: 30px; }
+[data-asset-restoration="pricing"] .framer-gridow { flex-wrap: wrap; }
+[data-asset-restoration="faq"] .framer-k225cd { cursor: pointer; }
+[data-asset-restoration="contact"] [hidden] { display: none !important; }
+[data-asset-restoration="contact"] .sw-draft-actions button { appearance: none; border: 0; cursor: pointer; font-family: "Host Grotesk",sans-serif; }
+.asset-art-wording { position: absolute; z-index: 2; pointer-events: none; overflow: hidden; opacity: 0; }
+.asset-art-wording[data-ready="true"] { opacity: 1; }
+.asset-art-field { position: absolute; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: calc(var(--asset-art-gap,13) * 1px * var(--asset-art-scale)); overflow: hidden; color: #0b0b0b; font-family: "Host Grotesk",sans-serif; font-size: calc(var(--asset-art-font) * 1px * var(--asset-art-scale)); line-height: 1.22; }
+.asset-art-field strong { font: inherit; font-weight: 500; }
+.asset-art-field span { font-size: .8em; color: #d2d2d2; }
+.asset-art-field-centered { align-items: center; }
+.asset-art-field-top { justify-content: flex-start; padding-top: calc(4px * var(--asset-art-scale)); box-sizing: border-box; }
+.asset-art-mark { display: grid; position: absolute; place-items: center; background: #FFFFFF; }
+.asset-art-mark img { width: 85%; height: 85%; object-fit: contain; }
+@media(max-width: 719px) {
+  [data-asset-restoration="pricing"] .framer-17kkmo9 { grid-template-columns: minmax(0,1fr); }
+  [data-asset-restoration="pricing"] :is(.framer-1s3o8x5,.framer-1issqot,.framer-1m6f4li) { min-width: 0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  [data-asset-restoration] { scroll-behavior: auto !important; }
+}
+
+[data-asset-restoration="compliance"] .framer-1kzxval{overflow:visible!important;display:block!important;width:100%}
+@media(prefers-reduced-motion:reduce){[data-asset-restoration="reviews"] .sw-principle-card-link{transition:none!important}}
+/* Authored wording panels are UI surfaces; original photographic bytes stay untouched. */
+.asset-art-field{background-color:#151515!important;color:#f1f1f1!important}.asset-art-field span{color:#a8a8a8!important}
