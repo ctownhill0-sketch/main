@@ -2559,3 +2559,69 @@ input[type="file"]::file-selector-button {
     align-items: stretch;
   }
 }
+
+/* Reporting-date history and Nexus relationships (command screen). */
+.timeline-table td:last-child {
+  min-width: 18rem;
+}
+.timeline-change {
+  display: block;
+}
+.timeline-change + .timeline-change {
+  margin-top: 6px;
+}
+.nexus-asof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.nexus-asof .field {
+  min-width: 12rem;
+}
+.nexus-obligations {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.nexus-obligation {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 16px;
+}
+.nexus-obligation h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.nexus-position {
+  border-top: 1px solid var(--rule);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.nexus-position p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.nexus-representations {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+.nexus-representations li + li {
+  margin-top: 4px;
+}
+
+.nexus-subhead {
+  margin: 20px 0 8px;
+  font-size: 1rem;
+}
+.nexus-decisions {
+  margin: 0;
+  padding-left: 18px;
+}
+.nexus-decisions li + li {
+  margin-top: 6px;
+}

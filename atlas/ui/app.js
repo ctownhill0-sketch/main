@@ -98,6 +98,9 @@ const state = {
   taskFinding: null,
   scenario: null,
   scenarioToken: 0,
+  timeline: null,
+  nexus: null,
+  panelTokens: { timeline: 0, nexus: 0 },
   comparison: null,
   searchToken: 0,
 };
@@ -199,6 +202,10 @@ function changeScope() {
   state.workflowToken++;
   state.scenario = null;
   state.scenarioToken++;
+  state.timeline = null;
+  state.nexus = null;
+  state.panelTokens.timeline++;
+  state.panelTokens.nexus++;
   state.comparison = null;
   document.querySelectorAll("dialog").forEach((d) => d.remove());
 }
@@ -407,7 +414,7 @@ function normalizeInspection() {
 function command() {
   const d = state.data,
     r = state.result;
-  return `<div class="command-intro"><div><h2 class="case-title">${esc(d.investigation.title)}</h2><p class="question">${esc(d.investigation.question || "No financial question was supplied when this investigation was created.")}</p></div><div class="actions">${can("import") ? button("Import source", "upload") : ""}${can("review") ? `<button class="button primary" type="button" data-run-calculation>Run calculation${icon("arrow", 16)}</button>` : ""}</div></div><div class="command-controls"><div class="saved-view-control"><label for="saved-investigation-view">Saved inspection view</label><select id="saved-investigation-view" data-saved-view-select><option value="">Choose a saved view</option>${(d.savedStates || []).map((v) => `<option value="${esc(v.id)}">${esc(v.name)}</option>`).join("")}</select><button class="button quiet" type="button" data-action="save-view">Save current view${icon("plus", 15)}</button></div><p class="small">Selections and saved views organize inspection. Calculations always use the complete authorized investigation and its defined scope.</p></div><div class="command-layout"><div class="command-analysis"><section class="command-section" aria-labelledby="command-analysis-title"><div class="section-head"><h2 id="command-analysis-title">Observed financial basis</h2>${r ? badge(state.reportCurrent === false ? "Historical inputs" : "Saved calculation") : badge("Not calculated")}</div>${commandFinancial()}${r ? `<div class="actions command-export"><button class="button" type="button" data-action="create-bundle">Export investigation bundle${icon("down", 16)}</button><button class="text-button" type="button" data-open-run="${esc(r.id)}">Full calculation trace</button><span class="small">Snapshot includes findings, actual cited passages, workflow lineage and calculation basis.</span></div>` : ""}</section><section class="command-section" aria-labelledby="command-register-title"><div class="section-head"><h2 id="command-register-title">Source register</h2><span class="small" data-selection-count>${state.inspection.recordIds.length} records selected</span></div><div class="command-filter"><label class="field">Filter source records<input type="search" data-command-query value="${esc(state.inspection.query)}" maxlength="120" placeholder="Source, borrower or obligation"></label><button class="text-button" type="button" data-action="clear-inspection">Clear selection</button></div><div data-command-records>${commandRecords()}</div>${d.documents.length ? `<details class="command-disclosure"><summary>Document selection · <span data-document-selection-count>${state.inspection.documentIds.length}</span> selected</summary><div class="document-selection">${[...new Map(d.documents.map((doc) => [doc.id, doc])).values()].map((doc) => `<label class="checkbox-field"><input type="checkbox" data-select-document="${esc(doc.id)}"${state.inspection.documentIds.includes(doc.id) ? " checked" : ""}><span>${esc(doc.name)}</span><button class="text-button" type="button" data-command-document="${esc(doc.versionId)}">Inspect</button></label>`).join("")}</div></details>` : ""}</section>${commandFindings()}${commandWorkflows()}${r ? commandScenarios() : ""}${commandEntityResolution()}${commandDocumentComparison()}<section class="command-section"><div class="section-head"><h2>Investigation history</h2><a class="text-button" data-route href="${esc(link("activity"))}">All activity</a></div>${
+  return `<div class="command-intro"><div><h2 class="case-title">${esc(d.investigation.title)}</h2><p class="question">${esc(d.investigation.question || "No financial question was supplied when this investigation was created.")}</p></div><div class="actions">${can("import") ? button("Import source", "upload") : ""}${can("review") ? `<button class="button primary" type="button" data-run-calculation>Run calculation${icon("arrow", 16)}</button>` : ""}</div></div><div class="command-controls"><div class="saved-view-control"><label for="saved-investigation-view">Saved inspection view</label><select id="saved-investigation-view" data-saved-view-select><option value="">Choose a saved view</option>${(d.savedStates || []).map((v) => `<option value="${esc(v.id)}">${esc(v.name)}</option>`).join("")}</select><button class="button quiet" type="button" data-action="save-view">Save current view${icon("plus", 15)}</button></div><p class="small">Selections and saved views organize inspection. Calculations always use the complete authorized investigation and its defined scope.</p></div><div class="command-layout"><div class="command-analysis"><section class="command-section" aria-labelledby="command-analysis-title"><div class="section-head"><h2 id="command-analysis-title">Observed financial basis</h2>${r ? badge(state.reportCurrent === false ? "Historical inputs" : "Saved calculation") : badge("Not calculated")}</div>${commandFinancial()}${r ? `<div class="actions command-export"><button class="button" type="button" data-action="create-bundle">Export investigation bundle${icon("down", 16)}</button><button class="text-button" type="button" data-open-run="${esc(r.id)}">Full calculation trace</button><span class="small">Snapshot includes findings, actual cited passages, workflow lineage and calculation basis.</span></div>` : ""}</section>${r ? commandTimeline() + commandNexus() : ""}<section class="command-section" aria-labelledby="command-register-title"><div class="section-head"><h2 id="command-register-title">Source register</h2><span class="small" data-selection-count>${state.inspection.recordIds.length} records selected</span></div><div class="command-filter"><label class="field">Filter source records<input type="search" data-command-query value="${esc(state.inspection.query)}" maxlength="120" placeholder="Source, borrower or obligation"></label><button class="text-button" type="button" data-action="clear-inspection">Clear selection</button></div><div data-command-records>${commandRecords()}</div>${d.documents.length ? `<details class="command-disclosure"><summary>Document selection · <span data-document-selection-count>${state.inspection.documentIds.length}</span> selected</summary><div class="document-selection">${[...new Map(d.documents.map((doc) => [doc.id, doc])).values()].map((doc) => `<label class="checkbox-field"><input type="checkbox" data-select-document="${esc(doc.id)}"${state.inspection.documentIds.includes(doc.id) ? " checked" : ""}><span>${esc(doc.name)}</span><button class="text-button" type="button" data-command-document="${esc(doc.versionId)}">Inspect</button></label>`).join("")}</div></details>` : ""}</section>${commandFindings()}${commandWorkflows()}${r ? commandScenarios() : ""}${commandEntityResolution()}${commandDocumentComparison()}<section class="command-section"><div class="section-head"><h2>Investigation history</h2><a class="text-button" data-route href="${esc(link("activity"))}">All activity</a></div>${
     d.activity?.length
       ? `<ol class="command-history">${d.activity
           .slice(0, 5)
@@ -452,6 +459,118 @@ function commandFinancial() {
           )}</select></div><p class="table-scroll-hint">Scroll horizontally to inspect every column.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Financial analysis table, scroll horizontally"><table class="data-table analysis-table"><caption>Click an amount to inspect its source dependencies. Percentage denominator: ${esc(amount(a.denominator.amount, a.denominator.currency))}, this selected holder's counted-once principal.</caption><thead><tr><th>${esc({ borrowers: "Borrower source ID", obligations: "Obligation identity", facilities: "Reviewed facility", holders: "Holder source ID" }[state.analysisGroup])}</th><th class="numeric">Counted once</th><th class="numeric">Share of scope</th><th>Basis</th></tr></thead><tbody>${groups.map((g, index) => `<tr><td class="id-cell">${esc(g.id || "Unassigned facility")}<span class="small">${g.positionIds.length} positions</span></td><td class="numeric"><button class="amount-link" type="button" data-command-group="${index}">${esc(amount(g.countedOnce, a.scope.currency))}</button></td><td class="numeric amount">${g.concentrationPercent == null ? "Undefined" : esc(g.concentrationPercent) + "%"}</td><td><button class="text-button" type="button" data-command-group="${index}">${g.recordIds.length} ${g.recordIds.length === 1 ? "source" : "sources"}</button></td></tr>`).join("")}</tbody></table></div><details class="command-disclosure"><summary>Calculation scope and limitations</summary><dl class="definition"><dt>Scope</dt><dd>Holder ${esc(a.scope.lenderId)} · ${esc(a.scope.asOf)} · ${esc(a.scope.currency)}</dd><dt>Measure</dt><dd>Outstanding funded principal</dd><dt>Result fingerprint</dt><dd class="hash-text">${esc(a.baseResultHash)}</dd></dl><ul class="limitation-list">${a.limitations.map((line) => `<li>${esc(line)}</li>`).join("")}</ul><p class="small">${esc(a.rounding.concentration)}</p></details>`
       : '<p class="small">Grouping is unavailable for this calculation. Inspect the complete saved trace.</p>'
   }`;
+}
+// Both panels read one stored run through read-only endpoints and are bound to
+// that run's id, so a newer calculation never shows an older run's lineage.
+function lazyPanel(key, r) {
+  const panel = state[key];
+  return panel && panel.runId === r.id ? panel : null;
+}
+const recordLabel = (id) =>
+  state.data.records.find((record) => record.id === id)?.sourceKey || idShort(id);
+function commandTimeline() {
+  const r = state.result,
+    t = lazyPanel("timeline", r),
+    value = t?.value;
+  let body;
+  if (!t)
+    body = `<p class="small">Recalculates this saved run at every effective date in its own inputs. Amendments and later-dated records apply exactly as the engine rules say; nothing is interpolated.</p><button class="button quiet" type="button" data-load-timeline>Show reporting-date history${icon("arrow", 15)}</button>`;
+  else if (t.status === "loading") body = '<p class="small" role="status">Recalculating each reporting date…</p>';
+  else if (t.status === "error") body = `<p class="inline-note" role="alert">${esc(t.error)}</p><button class="button quiet" type="button" data-load-timeline>Retry${icon("arrow", 15)}</button>`;
+  else
+    body = `<p class="table-scroll-hint">Scroll horizontally to inspect every column.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Reporting-date history table, scroll horizontally"><table class="data-table timeline-table"><caption>Counted-once funded principal for holder ${esc(value.scope.lenderId)} in ${esc(value.scope.currency)}, recalculated at each effective date up to ${esc(value.scope.asOf)}.</caption><thead><tr><th>Effective date</th><th class="numeric">Counted once</th><th class="numeric">Change</th><th>What changed</th></tr></thead><tbody>${value.points
+      .map((p) =>
+        p.status === "blocked"
+          ? `<tr class="timeline-blocked"><td>${esc(p.asOf)}</td><td class="numeric">${badge("Blocked")}</td><td class="numeric">—</td><td><span class="small">${esc(p.message)}</span></td></tr>`
+          : `<tr><td>${esc(p.asOf)}</td><td class="numeric amount">${esc(amount(p.countedOnce, value.scope.currency))}</td><td class="numeric amount">${p.countedOnceChange == null ? "—" : esc(amount(p.countedOnceChange, value.scope.currency))}</td><td>${
+              p.changes.length
+                ? p.changes
+                    .map(
+                      (c) =>
+                        `<span class="timeline-change"><button class="text-button" type="button" data-command-record="${esc(c.recordId)}">${esc(recordLabel(c.recordId))}</button> <span class="small">${esc(human(c.from || "not present"))} → ${esc(human(c.to || "not present"))}</span></span>`,
+                    )
+                    .join("")
+                : '<span class="small">No treatment changed</span>'
+            }</td></tr>`,
+      )
+      .join("")}</tbody></table></div><p class="small">${value.finalMatchesRun ? "The last date reproduces this saved calculation exactly." : "The last date does not reproduce this saved calculation; treat this history as unreliable."} Blocked dates are shown as blocked, never as zero.</p><details class="command-disclosure"><summary>Method and limitations</summary><p class="small">${esc(value.basis)}</p><ul class="limitation-list">${value.limitations.map((line) => `<li>${esc(line)}</li>`).join("")}</ul><p class="hash-text">History ${esc(value.historyHash)}</p></details>`;
+  return `<section class="command-section" aria-labelledby="command-timeline-title"><div class="section-head"><h2 id="command-timeline-title">Reporting-date history</h2>${value ? `<span class="small">${value.points.length} ${value.points.length === 1 ? "date" : "dates"}</span>` : ""}</div>${body}</section>`;
+}
+function nexusModel(graph) {
+  const local = (id) => id.slice(id.lastIndexOf("/") + 1),
+    kindOf = (id) => id.slice(3, id.indexOf("/")),
+    edges = (type) => graph.edges.filter((e) => e.type === type);
+  const treatment = new Map(edges("computed-from").map((e) => [local(e.to), e.attributes.treatment]));
+  const linked = new Set(edges("represents").map((e) => local(e.from)));
+  const obligations = graph.nodes
+    .filter((n) => n.kind === "economic-obligation")
+    .map((n) => ({
+      id: local(n.id),
+      borrowers: edges("obligor-of").filter((e) => e.to === n.id).map((e) => local(e.from)),
+      facility: edges("within-facility").filter((e) => e.from === n.id).map((e) => local(e.to))[0] || null,
+      positions: edges("position-in")
+        .filter((e) => e.to === n.id)
+        .map((e) => ({
+          id: local(e.from),
+          participation: e.attributes.participation,
+          holders: edges("holds").filter((h) => h.to === e.from).map((h) => local(h.from)),
+          representations: edges("represents")
+            .filter((x) => x.to === e.from)
+            .map((x) => ({ recordId: local(x.from), validFrom: x.validFrom, validTo: x.validTo, treatment: treatment.get(local(x.from)) || null })),
+        })),
+    }));
+  const unlinked = graph.nodes
+    .filter((n) => n.kind === "source-representation" && !linked.has(local(n.id)))
+    .map((n) => ({ recordId: local(n.id), state: n.attributes.claimState }));
+  const decisions = edges("identity-decision").map((e) => ({
+    left: local(e.from),
+    right: local(e.to),
+    ...e.attributes,
+  }));
+  return { obligations, unlinked, decisions, kindOf };
+}
+function commandNexus() {
+  const r = state.result,
+    n = lazyPanel("nexus", r),
+    value = n?.value;
+  let body;
+  if (!n)
+    body = `<p class="small">Shows each reviewed economic obligation, its borrower, holder positions and facility, and the source records that represent it, with the dates each record is in force. Read-only; no identity is merged.</p><button class="button quiet" type="button" data-load-nexus>Show Nexus relationships${icon("arrow", 15)}</button>`;
+  else if (n.status === "loading") body = '<p class="small" role="status">Building the relationship graph…</p>';
+  else if (n.status === "error") body = `<p class="inline-note" role="alert">${esc(n.error)}</p><button class="button quiet" type="button" data-load-nexus>Retry${icon("arrow", 15)}</button>`;
+  else {
+    const m = nexusModel(value.graph);
+    body = `<div class="nexus-asof"><label class="field">Relationships in force on<input type="date" data-nexus-asof value="${esc(n.asOf || "")}" max="${esc(r.scope.asOf)}"></label><button class="button quiet" type="button" data-load-nexus>Rebuild${icon("arrow", 15)}</button>${n.asOf ? '<button class="text-button" type="button" data-load-nexus="all">Show all dates</button>' : ""}</div><p class="small">${n.asOf ? `As of ${esc(n.asOf)}: only records, positions and links in force on that date.` : "All dates in this saved run."} Graph: ${value.counts.nodes} nodes, ${value.counts.edges} relationships. Documents, passages and review decisions carry no effective date, so they appear on every date.</p>${
+      m.obligations.length
+        ? `<ol class="nexus-obligations">${m.obligations
+            .map(
+              (o) =>
+                `<li class="nexus-obligation"><h3>${esc(o.id)}</h3><dl class="definition"><dt>Borrower</dt><dd>${esc(o.borrowers.join(", ") || "None in force")} <span class="small">supplied identifier, unverified</span></dd><dt>Facility</dt><dd>${esc(o.facility || "Not classified")}</dd></dl>${o.positions
+                  .map(
+                    (p) =>
+                      `<div class="nexus-position"><p><strong>${esc(p.id)}</strong> <span class="small">held by ${esc(p.holders.join(", "))} · participation ${esc(p.participation)}</span></p><ul class="nexus-representations">${p.representations
+                        .map(
+                          (x) =>
+                            `<li><button class="text-button" type="button" data-command-record="${esc(x.recordId)}">${esc(recordLabel(x.recordId))}</button> <span class="small">${esc(x.validFrom)}${x.validTo ? " until " + esc(x.validTo) : " onward"}${x.treatment ? " · " + esc(human(x.treatment)) : ""}</span></li>`,
+                        )
+                        .join("") || '<li class="small">No representation in force</li>'}</ul></div>`,
+                  )
+                  .join("")}</li>`,
+            )
+            .join("")}</ol>`
+        : '<p class="small">No reviewed obligation is in force on this date.</p>'
+    }${m.unlinked.length ? `<p class="small">Not linked to an obligation (rejected or unreviewed): ${m.unlinked.map((u) => `<button class="text-button" type="button" data-command-record="${esc(u.recordId)}">${esc(recordLabel(u.recordId))}</button>`).join(", ")}</p>` : ""}${
+      m.decisions.length
+        ? `<h3 class="nexus-subhead">Identity decisions</h3><ul class="nexus-decisions">${m.decisions
+            .map(
+              (d) =>
+                `<li><span class="break">${esc(d.left)} ↔ ${esc(d.right)}</span> ${badge(d.decision)} <span class="small">${esc(when(d.recordedAt))}${d.decisionsRecorded > 1 ? ` · latest of ${d.decisionsRecorded} decisions` : ""}</span></li>`,
+            )
+            .join("")}</ul><p class="small">${esc(value.identityDecisions.basis)}</p>`
+        : ""
+    }<details class="command-disclosure"><summary>Model and limits</summary><p class="small">${esc(value.boundary)}</p><p class="hash-text">${esc(value.graph.core)} · ${esc(value.graph.profile)}<br>Graph ${esc(value.graph.graphHash)}</p></details>`;
+  }
+  return `<section class="command-section" aria-labelledby="command-nexus-title"><div class="section-head"><h2 id="command-nexus-title">Nexus relationships</h2></div>${body}</section>`;
 }
 function commandRecords() {
   const query = state.inspection.query.toLowerCase();
@@ -1138,7 +1257,34 @@ async function handleCommandForm(name, data, form, scope) {
   }
   return false;
 }
+async function loadRunPanel(key, path, extra = {}) {
+  const r = state.result,
+    token = ++state.panelTokens[key];
+  state[key] = { runId: r.id, status: "loading", ...extra };
+  render();
+  try {
+    const value = await api(at() + "/runs/" + encodeURIComponent(r.id) + path);
+    if (token !== state.panelTokens[key] || state.result?.id !== r.id) return;
+    state[key] = { runId: r.id, status: "ready", value, ...extra };
+  } catch (error) {
+    if (error instanceof StaleScope) throw error;
+    if (token !== state.panelTokens[key]) return;
+    state[key] = { runId: r.id, status: "error", error: error.message, ...extra };
+  }
+  render();
+  document.querySelector(key === "timeline" ? "#command-timeline-title" : "#command-nexus-title")?.scrollIntoView({ block: "nearest" });
+}
 async function handleCommandClick(target) {
+  if (target.hasAttribute("data-load-timeline")) {
+    await loadRunPanel("timeline", "/history");
+    return true;
+  }
+  if (target.hasAttribute("data-load-nexus")) {
+    const input = document.querySelector("[data-nexus-asof]"),
+      asOf = target.dataset.loadNexus === "all" ? "" : input?.value || "";
+    await loadRunPanel("nexus", "/nexus" + (asOf ? "?asOf=" + encodeURIComponent(asOf) : ""), { asOf });
+    return true;
+  }
   if (target.dataset.taskFinding) {
     const job = state.workflow;
     if (

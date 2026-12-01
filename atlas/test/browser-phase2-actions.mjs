@@ -338,6 +338,50 @@ export async function exercisePhase2({
     { scenarioId: scenario.id, file: await capture("separate-hypothetical") },
   );
 
+  // Reporting-date history and Nexus relationships load on request from the same run.
+  const historyLoaded = pending(mainRoot + "/runs/" + run.id + "/history");
+  await page.locator("[data-load-timeline]").click();
+  const history = await (await historyLoaded).json();
+  assert.equal(history.finalMatchesRun, true);
+  const timelineRows = page.locator(".timeline-table tbody tr");
+  await timelineRows.first().waitFor();
+  assert.equal(await timelineRows.count(), history.points.length);
+  const lastPoint = history.points.at(-1);
+  assert.equal(lastPoint.countedOnce, "110000.00");
+  assert.equal(
+    (await timelineRows.last().locator("td").nth(1).innerText()).trim(),
+    "USD 110,000.00",
+  );
+  const nexusLoaded = pending(mainRoot + "/runs/" + run.id + "/nexus");
+  await page.locator("[data-load-nexus]").click();
+  const nexus = await (await nexusLoaded).json();
+  assert.equal(nexus.reconciles, true);
+  const obligationCount = nexus.graph.nodes.filter((n) => n.kind === "economic-obligation").length;
+  assert.ok(obligationCount > 0);
+  await page.locator(".nexus-obligation").first().waitFor();
+  assert.equal(await page.locator(".nexus-obligation").count(), obligationCount);
+  const nexusAllFile = await capture("nexus-all-dates");
+  // Every reviewed representation link opens its source record in the inspector.
+  const representation = page.locator(".nexus-representations [data-command-record]").first();
+  const representedId = await representation.getAttribute("data-command-record");
+  await representation.click();
+  await page.locator('.command-record-table tr.source-active [data-command-record="' + representedId + '"]').first().waitFor({ state: "attached" });
+  // The day before the earliest effective date, nothing is in force, and the UI says so.
+  const earliest = [...history.points.map((p) => p.asOf)].sort()[0];
+  const dayBefore = new Date(Date.parse(earliest + "T00:00:00Z") - 86400000).toISOString().slice(0, 10);
+  await page.locator("[data-nexus-asof]").fill(dayBefore);
+  const nexusBefore = pending(mainRoot + "/runs/" + run.id + "/nexus");
+  await page.locator(".nexus-asof [data-load-nexus]").first().click();
+  const emptyView = await (await nexusBefore).json();
+  assert.equal(emptyView.graph.asOf, dayBefore);
+  assert.equal(emptyView.graph.nodes.filter((n) => n.kind === "economic-obligation").length, 0);
+  await page.getByText("No reviewed obligation is in force on this date.", { exact: true }).waitFor();
+  checked(
+    engine +
+      " reporting-date history and Nexus relationships render the stored run, link to sources and rebuild as of a date",
+    { points: history.points.length, obligations: obligationCount, files: [nexusAllFile, await capture("history-and-nexus")] },
+  );
+
   const downloaded = page.waitForEvent("download"),
     bundled = pending(mainRoot + "/bundles", "POST"),
     bundleLoaded = pending(mainRoot + "/entity-candidates");
