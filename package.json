@@ -20,7 +20,8 @@
     "atlas:demo:app": "npm --prefix atlas run demo:app",
     "atlas:backup": "node atlas/src/backup.mjs",
     "atlas:test:browser": "npm --prefix atlas run test:browser --",
-    "atlas:evaluate": "npm --prefix atlas run evaluate"
+    "atlas:evaluate": "npm --prefix atlas run evaluate",
+    "atlas:clean-test-stores": "node atlas/src/clean-test-stores.mjs"
   },
   "engines": {
     "node": ">=24.15.0",

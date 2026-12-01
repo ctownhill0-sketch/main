@@ -209,7 +209,7 @@ try {
           (failure) =>
             failure.url === location &&
             (failure.network
-              ? /Failed to load resource:.*(?:ERR_INTERNET_DISCONNECTED|Internet connection appears to be offline|network connection was lost|network is offline|Load failed)/i.test(
+              ? /Failed to load resource:.*(?:ERR_INTERNET_DISCONNECTED|Internet connection appears to be offline|network connection was lost|network is offline|Load failed|WebKit encountered an internal error)/i.test(
                   m.text(),
                 )
               : new RegExp("status of " + failure.status + "\\b").test(
@@ -234,7 +234,8 @@ try {
           });
           return;
         }
-        pageErrors.push(redact(m.text()));
+        // Matched only for planned offline requests above; anything else still fails, with its URL.
+        pageErrors.push(redact(m.text() + (location ? " @ " + location : "")));
       }
     });
     await p.goto(app.origin + "/app/overview");

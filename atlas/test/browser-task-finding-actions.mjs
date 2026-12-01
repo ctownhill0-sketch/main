@@ -35,7 +35,8 @@ export async function exerciseTaskFindings({
     await page.locator(".loading-block").waitFor({ state: "hidden" });
     await page.evaluate(() => document.fonts.ready);
   }
-  async function request(path, body) {
+  // Creating POSTs return 201; updating an existing claim review returns 200.
+  async function request(path, body, expected = body === undefined ? 200 : 201) {
     const response =
       body === undefined
         ? await page.request.get(origin + path)
@@ -43,7 +44,7 @@ export async function exerciseTaskFindings({
             headers: { Origin: origin },
             data: body,
           });
-    assert.equal(response.status(), body === undefined ? 200 : 201, path);
+    assert.equal(response.status(), expected, path);
     return response.json();
   }
   async function openWorkflows() {
@@ -182,10 +183,15 @@ export async function exerciseTaskFindings({
   );
 
   // An empty citation set is blocked even if a form submission is requested directly.
-  for (const input of await form.locator("[name=recordIds]:checked").all())
-    await input.uncheck();
-  for (const input of await form.locator("[name=passageIds]:checked").all())
-    await input.uncheck();
+  // `:checked` locators re-resolve after every uncheck, so always take the first
+  // remaining match; iterating a precomputed .all() list skips past the end.
+  for (const name of ["recordIds", "passageIds"]) {
+    const remaining = form.locator(`[name=${name}]:checked`);
+    for (let guard = 0; (await remaining.count()) > 0; guard++) {
+      assert.ok(guard < 100, "citation checkboxes did not clear");
+      await remaining.first().uncheck();
+    }
+  }
   assert.equal(await submit.isDisabled(), true);
   await form.evaluate((element) => element.requestSubmit());
   await form
@@ -353,7 +359,7 @@ export async function exerciseTaskFindings({
       : {}),
     reason:
       "A second explicit synthetic review preserves the financial values but changes the source review revision for the stale-task check.",
-  });
+  }, 200);
   expectFailure({
     url: origin + endpoint,
     status: 409,
