@@ -29,3 +29,9 @@ init();new MutationObserver(init).observe(document.body,{childList:true,subtree:
 // Source Home has a compiled page wrapper rather than an authored main element.
 // Preserve its landmark assignment and make Skip to content actually bypass nav.
 document.addEventListener('click',event=>{const link=event.target.closest?.('a.sw-skip[href="#sw-main"]');if(!link)return;const hero=document.querySelector('.sw-platform-hero-root'),heading=hero?.querySelector('h1');if(!heading)return;event.preventDefault();heading.tabIndex=-1;heading.focus({preventScroll:true});heading.scrollIntoView({block:'center',behavior:'instant'})});
+
+// Framer's compiled smooth-scroll binds every same-origin link containing "#" and
+// cancels it to scroll within the CURRENT page, even when the link points at another
+// page (Home's "/atlas#working-atlas" went nowhere). For cross-page links, stop that
+// handler before it runs and let the browser navigate; same-page anchors keep Framer's scroll.
+document.addEventListener('click',event=>{if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;const link=event.target instanceof Element?event.target.closest('a[href*="#"]'):null;if(!link||(link.target&&link.target!=='_self')||link.hasAttribute('download'))return;const url=new URL(link.href,location.href);if(url.origin!==location.origin||(url.pathname===location.pathname&&url.search===location.search))return;event.stopImmediatePropagation()},true);
