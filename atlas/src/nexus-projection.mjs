@@ -26,7 +26,13 @@ const evidenceLineage = (r) => [
 ];
 
 /** The caller must obtain `report` through exportRun, which rechecks current access. */
-export function projectRunToNexus(report, { asOf } = {}) {
+/**
+ * `identityDecisions` (optional): current human entity-relationship decisions,
+ * [{ leftSourceKey, rightSourceKey, decision, decisionId, recordedAt }], oldest
+ * first. They are NOT part of the run snapshot; the latest per pair is projected
+ * as an `identity-decision` edge and the response says so.
+ */
+export function projectRunToNexus(report, { asOf, identityDecisions = [] } = {}) {
   // buildFinancialAnalysis re-verifies the run reproduces exactly before anything is projected.
   const analysis = buildFinancialAnalysis(report),
     { scope, records } = report.input,
@@ -124,6 +130,27 @@ export function projectRunToNexus(report, { asOf } = {}) {
       g.edge("within-facility", obligation, g.node("facility", entry.facilityId), { lineage });
   }
 
+  // Latest decision per unordered pair; both identifiers stay separate nodes.
+  const latest = new Map(),
+    counts = new Map();
+  for (const d of identityDecisions) {
+    const pair = [d.leftSourceKey, d.rightSourceKey].sort().join("|");
+    latest.set(pair, d);
+    counts.set(pair, (counts.get(pair) || 0) + 1);
+  }
+  for (const [pair, d] of [...latest].sort(([a], [b]) => (a < b ? -1 : 1))) {
+    const ids = [d.leftSourceKey, d.rightSourceKey].map((key) =>
+      g.node("legal-entity", key, { attributes: { identityStatus: "supplied-unverified" } }),
+    ).sort();
+    g.edge("identity-decision", ids[0], ids[1], {
+      attributes: {
+        decision: d.decision,
+        decisionId: d.decisionId,
+        recordedAt: d.recordedAt,
+        decisionsRecorded: counts.get(pair),
+      },
+    });
+  }
   let graph;
   try {
     graph = g.toJSON();
@@ -142,6 +169,11 @@ export function projectRunToNexus(report, { asOf } = {}) {
     version: NEXUS_PROJECTION_VERSION,
     baseResultHash: result.resultHash,
     reconciles: true,
+    identityDecisions: {
+      pairs: latest.size,
+      basis:
+        "Current recorded human decisions at request time, not part of the saved run snapshot. The latest decision per pair is shown; identifiers are never merged and counting is unchanged.",
+    },
     counts: {
       nodes: view.nodes.length,
       edges: view.edges.length,

@@ -69,3 +69,26 @@ test("Nexus as-of reconstruction agrees with the engine's reporting-date history
   tampered.result.countedOnce = "1.00";
   fails(() => projectRunToNexus(tampered), "integrity_failure");
 });
+
+test("identity decisions: the latest per pair is projected, nodes stay separate and the total is unchanged", () => {
+  const run = fromCase("duplicate-partial-with-independent-borrower"),
+    plain = projectRunToNexus(run);
+  const decisions = [
+    { leftSourceKey: "synthetic-borrower-elm", rightSourceKey: "SYNTHETIC-BORROWER-ELM", decision: "unresolved", decisionId: "d1", recordedAt: "2026-12-01T10:00:00Z" },
+    { leftSourceKey: "SYNTHETIC-BORROWER-ELM", rightSourceKey: "synthetic-borrower-elm", decision: "distinct", decisionId: "d2", recordedAt: "2026-12-01T11:00:00Z" },
+  ];
+  const withDecisions = projectRunToNexus(run, { identityDecisions: decisions });
+  const edges = withDecisions.graph.edges.filter((e) => e.type === "identity-decision");
+  assert.equal(edges.length, 1, "one edge per unordered pair");
+  assert.deepEqual(
+    { decision: edges[0].attributes.decision, decisionId: edges[0].attributes.decisionId, decisionsRecorded: edges[0].attributes.decisionsRecorded },
+    { decision: "distinct", decisionId: "d2", decisionsRecorded: 2 },
+  );
+  assert.deepEqual(validateGraph(withDecisions.graph), []);
+  // The case-variant identifier is added as its own unverified node; nothing merges.
+  assert.equal(withDecisions.counts.byKind["legal-entity"], plain.counts.byKind["legal-entity"] + 1);
+  assert.equal(withDecisions.baseResultHash, plain.baseResultHash);
+  assert.notEqual(withDecisions.graph.graphHash, plain.graph.graphHash, "decisions are visible in the graph hash");
+  assert.equal(plain.identityDecisions.pairs, 0);
+  assert.equal(withDecisions.identityDecisions.pairs, 1);
+});

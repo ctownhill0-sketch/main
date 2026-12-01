@@ -108,3 +108,22 @@ test("tampering with a sealed graph is detected by validation", () => {
   assert.equal(n.incoming.filter((e) => e.type === "represents").length, 2);
   assert.equal(n.outgoing.length, 1);
 });
+
+test("identity decisions are undirected, one per pair, validated, and never merge nodes", () => {
+  const g = small(), elm = g.node("legal-entity", "elm"), elmCase = g.node("legal-entity", "ELM");
+  const [from, to] = [elm, elmCase].sort();
+  g.edge("identity-decision", from, to, { attributes: { decision: "same-entity" } });
+  const graph = g.toJSON();
+  assert.deepEqual(validateGraph(graph), []);
+  assert.equal(graph.nodes.filter((n) => n.kind === "legal-entity").length, 2, "both identifiers remain separate nodes");
+  const reversed = small();
+  reversed.node("legal-entity", "elm");
+  reversed.node("legal-entity", "ELM");
+  reversed.edge("identity-decision", to, from, { attributes: { decision: "same-entity" } });
+  fails(() => reversed.toJSON(), "invalid_graph");
+  const bad = small();
+  bad.node("legal-entity", "elm");
+  bad.node("legal-entity", "ELM");
+  bad.edge("identity-decision", from, to, { attributes: { decision: "merged" } });
+  fails(() => bad.toJSON(), "invalid_graph");
+});

@@ -459,6 +459,17 @@ test("Phase II case-similar entities remain separate and relationships require b
     const replay = (await owner.c.call(`${x.at}/runs/${run.id}/report`)).value;
     assert.equal(replay.result.resultHash, run.resultHash);
     assert.equal(replay.currentInputMatches, true);
+    // Nexus shows the recorded decision as a relationship between two still-separate identifiers.
+    const nexus = (await owner.c.call(`${x.at}/runs/${run.id}/nexus`)).value;
+    const decisions = nexus.graph.edges.filter((e) => e.type === "identity-decision");
+    assert.equal(decisions.length, 1);
+    assert.equal(decisions[0].attributes.decision, body.decision);
+    assert.equal(decisions[0].attributes.decisionId, resolution.id);
+    assert.equal(nexus.identityDecisions.pairs, 1);
+    const pairKeys = [left.source_key, right.source_key];
+    for (const key of pairKeys)
+      assert.ok(nexus.graph.nodes.some((n) => n.kind === "legal-entity" && n.id.endsWith("/" + key)), key);
+    assert.equal(nexus.reconciles, true);
   }));
 
 test("Phase II current document and membership revocation denies every saved or new derived export", () =>

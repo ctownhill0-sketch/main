@@ -513,7 +513,14 @@ export function financialAnalysis(db, ctx, invId, runId) {
 }
 /** Shared Nexus graph of a stored run (optionally as of an effective date); exportRun rechecks current access. */
 export function nexusGraph(db, ctx, invId, runId, { asOf } = {}) {
-  return projectRunToNexus(exportRun(db, ctx, invId, runId), asOf ? { asOf } : {});
+  const report = exportRun(db, ctx, invId, runId),
+    keys = new Map(context(db, ctx, invId).entities.map((e) => [e.id, e.source_key])),
+    identityDecisions = rows(db, ctx, invId, "atlas_entity_resolutions").flatMap((r) =>
+      keys.has(r.leftEntityId) && keys.has(r.rightEntityId)
+        ? [{ leftSourceKey: keys.get(r.leftEntityId), rightSourceKey: keys.get(r.rightEntityId), decision: r.decision, decisionId: r.id, recordedAt: r.createdAt }]
+        : [],
+    );
+  return projectRunToNexus(report, { ...(asOf ? { asOf } : {}), identityDecisions });
 }
 /** Reconstruction of a stored run at each of its effective dates; exportRun rechecks current access. */
 export function reportingDateHistory(db, ctx, invId, runId) {

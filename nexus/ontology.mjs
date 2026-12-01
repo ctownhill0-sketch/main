@@ -63,7 +63,10 @@ export const EDGE_TYPES = Object.freeze({
   supersedes: { from: "source-representation", to: "source-representation", meaning: "Explicit reviewed amendment; the older record is kept, not erased." },
   "computed-from": { from: "calculation-run", to: "source-representation", meaning: "Input to the run, with the engine's treatment." },
   "scoped-to": { from: "calculation-run", to: "investigation", meaning: "Authorization and question boundary." },
+  // Additive to nexus.core/1 (1 Dec 2026). Graphs without such decisions are unchanged.
+  "identity-decision": { from: "legal-entity", to: "legal-entity", meaning: "The latest recorded human decision on whether two supplied identifiers denote one entity. Never merges the nodes." },
 });
+export const IDENTITY_DECISIONS = Object.freeze(["same-entity", "distinct", "unresolved"]);
 
 const ID_PART = /^[A-Za-z0-9][A-Za-z0-9_.:@-]{0,159}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -202,6 +205,16 @@ export function validateGraph(graph) {
     else if (from.kind !== spec.from || to.kind !== spec.to) issues.push({ code: "endpoint_kind", id: e.id });
     if (e.from === e.to) issues.push({ code: "self_edge", id: e.id });
     if (e.validFrom && e.validTo && e.validTo <= e.validFrom) issues.push({ code: "invalid_interval", id: e.id });
+  }
+  // Identity decisions are undirected: one edge per pair, stored with the lexically smaller ID first.
+  const pairs = new Set();
+  for (const e of graph.edges || []) {
+    if (e.type !== "identity-decision") continue;
+    if (!IDENTITY_DECISIONS.includes(e.attributes?.decision)) issues.push({ code: "invalid_identity_decision", id: e.id });
+    if (!(e.from < e.to)) issues.push({ code: "identity_decision_order", id: e.id });
+    const pair = [e.from, e.to].sort().join("|");
+    if (pairs.has(pair)) issues.push({ code: "duplicate_identity_decision", id: e.id });
+    pairs.add(pair);
   }
   // An obligation has at most one reviewed borrower at any time: a second one is a conflict to resolve, not a merge.
   const obligors = new Map();
