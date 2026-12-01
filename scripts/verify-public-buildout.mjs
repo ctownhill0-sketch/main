@@ -13,6 +13,7 @@ const base = new URL(argument('--base', 'http://127.0.0.1:3000')).origin;
 const phase = argument('--phase', `buildout-review-${Date.now()}`);
 if (!/^buildout-[a-z0-9-]+$/.test(phase)) throw Error('Use a unique buildout-* phase name.');
 const output = path.join('artifacts', 'buildout', phase);
+await mkdir(path.dirname(output), { recursive: true }); // parent may be absent in a fresh Codespace
 await mkdir(output, { recursive: false });
 const interactionsOnly = process.argv.includes('--interactions-only');
 const viewsOnly = process.argv.includes('--views-only');

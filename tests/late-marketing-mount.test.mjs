@@ -20,9 +20,11 @@ test('compiled Home can mount marketing components after their scripts, once, wi
   res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript; charset=utf-8':file.endsWith('.css')?'text/css':file.endsWith('.svg')?'image/svg+xml':'image/jpeg');res.end(await readFile(file));
  }catch{res.writeHead(500);res.end()}});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
- const browser=await chromium.launch(),page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];
- page.on('pageerror',e=>errors.push(e.message));
+ let browser;const errors=[];
  try{
+  // Launch inside try so the HTTP server still closes when Chromium cannot start.
+  browser=await chromium.launch();const page=await browser.newPage({viewport:{width:1440,height:1000}});
+  page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:'+server.address().port);await page.waitForFunction(()=>globalThis.componentsImported===true);
   assert.equal(await page.locator('[data-cinematic-products]').count(),0);
   // Actual source HTML arrives after both actual browser modules have executed.
@@ -52,5 +54,5 @@ test('compiled Home can mount marketing components after their scripts, once, wi
   assert.equal(await products.locator('[data-ch-product-panel="meridian"]').evaluate(n=>n.getAnimations().length),0);
   assert.equal(await analysts.locator('[data-ams-panel="credit"]').evaluate(n=>n.getAnimations({subtree:true}).length),0);
   assert.deepEqual(errors,[]);
- }finally{await browser.close();await new Promise(resolve=>server.close(resolve))}
+ }finally{try{await browser?.close()}finally{await new Promise(resolve=>server.close(resolve))}}
 });

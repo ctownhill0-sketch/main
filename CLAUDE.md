@@ -1,12 +1,15 @@
-# Current work — product and website integration, 29 November 2026
+# Current work — cloud development, 1 December 2026
 
-The latest [owner directive](docs/product-integration/OWNER_DIRECTIVE.md) supersedes the preceding release authorization: **do not reset, commit, push or deploy** for this milestone. Continue in `/workspaces/main`, from delivered commit `1ce6fa7`. Preserve public Asset identity, all canonical illustrations, authenticated Atlas and private workspaces. Current work links saved deterministic analyst tasks to explicitly reviewed findings and self-contained evidence exports, and adds genuine public-safe captures from a separate authored synthetic Atlas demonstration. No language model, external connector, live contact delivery or confidential data is authorized. Keep the original owner workspace on4110 separate from capture/test stores. Current public3000 and frozen3293 must be verified and refreshed coherently; the static snapshot is not automatically current.
+**Development happens in GitHub Codespaces at `/workspaces/main`.** Read [docs/CLOUD_DEVELOPMENT.md](docs/CLOUD_DEVELOPMENT.md) for setup, commands, ports and the private-assets overlay, and [PRIVATE_ASSETS.md](PRIVATE_ASSETS.md) for what is licensed. Earlier Mac, iCloud and File Provider paths and the 29 November “do not reset, commit, push or deploy” milestone directive are superseded; dated sections below are history.
 
----
+**Owner authorization (current):** ordinary development, testing, focused commits and pushes to `ctownhill0-sketch/main`, and to `ctownhill0-sketch/stoneward-private-assets` for licensed assets only.
 
-# Current release authorization — 29 November 2026
+- **Never** deploy publicly and never make Codespaces ports public (Atlas 4100/4110 included).
+- **Never** commit private or licensed paths (`site/`, `media/`, `components/`, `references/`, `runtime/*source*.css`, non-Markdown `docs/` evidence, databases, secrets). The pre-commit hook `scripts/check-public-boundary.sh` enforces this; never `git add -f` an ignored file.
+- **Ask first** before destructive operations (reset, force-push, history rewrite, deleting work or Atlas state).
+- No language model, external connector, live contact delivery, confidential data or autonomous financial action. Atlas data is synthetic.
 
-The owner explicitly confirmed **“Also commit and push to GitHub.”** This authorizes committing the current Phase II source/documentation delivery and pushing to the existing `origin/main`, superseding earlier no-push statements for this milestone. Deployment remains unauthorized. [Release scope and verification](docs/atlas-phase2/RELEASE.md) record exclusions and actual checks; use Git history and the remote branch to establish delivery completion. Preserve all private state and unrelated work.
+`npm test` starts and stops its own website server (`scripts/test.mjs`); set `STONEWARD_TEST_ORIGIN` to test an already-running one. Current engineering direction: Atlas Phase II (persistent investigations, evidence intelligence, deterministic calculations), then the first shared Nexus ontology integrated into Atlas. Use Git history for delivered steps.
 
 ---
 

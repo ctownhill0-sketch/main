@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 
-// These are HTTP integration checks. Start the loopback site before running npm test.
+// HTTP integration checks. `npm test` (scripts/test.mjs) starts and stops the site and sets STONEWARD_TEST_ORIGIN.
 const origin = process.env.STONEWARD_TEST_ORIGIN || 'http://127.0.0.1:3000';
 
 test('the original route statuses remain correct across the source renderer and authored public pages', async () => {

@@ -31,7 +31,7 @@ Node 26 is preinstalled (Atlas requires `>=26`).
 |---|---|---|
 | Website, live reload | `npm run dev` | 3000 |
 | Website, plain server | `npm start` | 3000 |
-| Public tests | `npm test` | — |
+| Public tests (starts and stops its own server) | `npm test` | — |
 | Public build check | `npm run build` | — |
 | Static production export | `npm run export -- --out dist/public` | — |
 | Preview static export | `npm run preview:static` | — |
