@@ -218,7 +218,7 @@ small,
   padding: 2px 8px;
   border: 1px solid #454545;
   border-radius: 4px;
-  font-size: 0.73rem;
+  font-size: 0.75rem;
   line-height: 1.4;
   color: #c6c6c6;
   white-space: nowrap;
@@ -309,7 +309,7 @@ small,
 }
 .brand small {
   font-weight: 400;
-  font-size: 0.73rem;
+  font-size: 0.75rem;
   letter-spacing: 0;
   color: #c6c6c6;
   margin-left: auto;
@@ -443,7 +443,7 @@ small,
 }
 .scope-bar label,
 .scope-bar dt {
-  font-size: 0.73rem;
+  font-size: 0.75rem;
   color: #aaa;
   margin-bottom: 7px;
 }
@@ -750,7 +750,7 @@ small,
 }
 .data-table th {
   text-align: left;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.015em;
   font-weight: 400;
   color: #b8b8b8;
@@ -900,7 +900,7 @@ small,
   overflow-wrap: anywhere;
 }
 .run-meta .mono {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 .report-row {
   display: grid;
@@ -1716,7 +1716,7 @@ input[type="file"]::file-selector-button {
 .search-trigger kbd {
   color: var(--secondary);
   font-family: inherit;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   margin-left: 12px;
 }
 .command-intro {
@@ -1906,13 +1906,15 @@ input[type="file"]::file-selector-button {
 }
 .command-record-table th:first-child,
 .command-record-table td:first-child {
-  width: 38px;
+  width: 44px;
   padding-left: 10px;
   padding-right: 5px;
 }
+/* 24px minimum target (WCAG 2.5.8): these boxes have no wrapping label to enlarge the hit area. */
 .command-record-table input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
   accent-color: var(--white);
   cursor: pointer;
 }
@@ -2128,7 +2130,7 @@ input[type="file"]::file-selector-button {
 .comparison-columns .source-preview {
   margin-top: 10px;
   max-height: 250px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 .command-history {
   list-style: none;
@@ -2541,7 +2543,7 @@ input[type="file"]::file-selector-button {
 }
 .finding-references .hash-text {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   margin-top: 6px;
 }
 @media (max-width: 600px) {
