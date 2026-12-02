@@ -19,7 +19,9 @@ const output = path.resolve(argument('--out', `artifacts/product-integration-202
 const engines = argument('--engines', 'chromium,webkit').split(',');
 assert.ok(engines.length && new Set(engines).size === engines.length && engines.every(name => ['chromium', 'webkit'].includes(name)), '--engines must contain chromium and/or webkit.');
 const widths = [1440, 1024, 768, 390, 375];
-const routes = [{ path: '/', name: 'home', id: 'home-working-atlas', cta: '/atlas#working-atlas' }, { path: '/atlas', name: 'atlas', id: 'working-atlas', cta: '/company/design-partnerships' }];
+// 1 Dec 2026: Home's proof became the typographic sum and method strip (lib/home-proof.mjs), verified by
+// scripts/verify-homepage-proof-sections.mjs; the captured-product proof is verified on /atlas.
+const routes = [{ path: '/atlas', name: 'atlas', id: 'working-atlas', cta: '/company/design-partnerships' }];
 await mkdir(output, { recursive: false });
 const report = {
   base, output, started: new Date().toISOString(), engines, widths, expectedViews: engines.length * widths.length * routes.length,

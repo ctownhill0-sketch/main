@@ -62,3 +62,31 @@ test('1. Home keeps the #home-exposure-story anchor; /atlas keeps the complete B
   const atlas = renderProductJourney('atlas');
   assert.match(atlas, /data-lv-exposure/); assert.match(atlas, /Bramvox/);
 });
+
+import {renderHomeAtlasProof} from '../lib/home-proof.mjs';
+import {atlasProofTiles} from '../lib/atlas-product-preview.mjs';
+
+test('4. method strip: typographic sum with the three labels, five steps with their sentences', () => {
+  const html = renderHomeAtlasProof();
+  assert.match(html, /<section class="hp hp-method" id="home-working-atlas" aria-labelledby="home-working-atlas-title">/);
+  assert.match(html, /<p class="hp-sr">\$159,000 in the sources, minus \$66,000 counted twice, equals \$93,000 counted once\.<\/p>/);
+  const line = text(html.match(/<p class="hp-sum-line"[\s\S]*?<\/p>/)[0]);
+  assert.equal(line, '$159,000 in the sources − $66,000 counted twice = $93,000 counted once');
+  assert.deepEqual([...html.matchAll(/data-hp-step="([a-z]+)"/g)].map(m => m[1]), ['import', 'inspect', 'review', 'calculate', 'export']);
+  for (const t of atlasProofTiles) assert.ok(html.includes(`<h3>${t.name}</h3><p>${t.text.replaceAll("'", '&#39;')}</p>`), t.id);
+  assert.match(html, /Working local prototype · In development/);
+  assert.match(html, /Human judgment remains essential/);
+  assert.match(html, /Provider-connected AI, scanned-document OCR and broader portfolio models remain future work/);
+  assert.match(html, /class="hp-synthetic">Synthetic</);
+  assert.deepEqual([...html.matchAll(/\bhref="([^"]+)"/g)].map(m => m[1]), ['/atlas#working-atlas']);
+  assert.match(html, />See the working prototype</);
+  assert.doesNotMatch(html, /<img\b|<picture\b/, 'the illegible full-app capture moved behind the link');
+  assert.doesNotMatch(html, FORBIDDEN);
+});
+
+test('4. /atlas keeps the captured-product proof; Home order is flow, proof, vision', () => {
+  assert.match(renderProductJourney('atlas'), /class="ap-proof" id="working-atlas"[\s\S]*atlas-workspace-desktop\.png/);
+  const home = renderHomeTransformation('integrations');
+  const order = ['id="home-exposure-story"', 'id="home-working-atlas"', 'data-cinematic-products'].map(s => home.indexOf(s));
+  assert.ok(order.every(i => i >= 0) && order[0] < order[1] && order[1] < order[2], order.join());
+});
