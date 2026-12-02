@@ -166,3 +166,23 @@ test('style rules: hp- sections and analyst cards use neutral greys only, no gra
     assert.ok(lightFill || parseInt(m[1].slice(0, 2), 16) >= 0x8f, `text colour #${m[1]} is darker than #8F8F8F in ${rule.slice(0, 60)}`);
   }
 });
+
+import {renderStatusBand, statusWorking, statusNotYet, statusAsOf} from '../lib/home-proof.mjs';
+
+test('5. what works today: verifiable working/not-yet columns with an as-of date, before the FAQ', async () => {
+  const html = renderStatusBand();
+  assert.match(html, /<h2 id="home-what-works-today-title">What works today\.<\/h2>/);
+  assert.match(html, /<h3>Working now<\/h3>[\s\S]*<h3>Not yet<\/h3>/);
+  assert.deepEqual(statusWorking.map(x => x[0]), ['Local prototype', 'Synthetic data only', 'Deterministic counting', 'Report replay']);
+  assert.deepEqual(statusNotYet.map(x => x[0]), ['Live institutional data', 'Connected AI models', 'Production hosting']);
+  assert.match(html, new RegExp(`As of ${statusAsOf}\\.`));
+  assert.match(html, /class="hp-synthetic">Synthetic data</);
+  assert.doesNotMatch(text(html), /\b\d+\/\d+\b|\d+ (?:tests|checks)\b/, 'no test counts in the band');
+  assert.doesNotMatch(html, FORBIDDEN);
+  // Claims are checkable in the repository.
+  const domain = await readFile('atlas/src/domain.mjs', 'utf8'), service = await readFile('atlas/src/service.mjs', 'utf8');
+  assert.match(domain, /BigInt/); assert.match(service, /replay/);
+  // Placement: last in the compliance slot, which precedes the FAQ slot on Home.
+  const compliance = renderHomeTransformation('compliance');
+  assert.ok(compliance.trimEnd().endsWith('</section>') && compliance.lastIndexOf('<section') === compliance.indexOf('id="home-what-works-today"') - 'class="hp hp-status" '.length - '<section '.length);
+});

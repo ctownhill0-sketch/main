@@ -133,3 +133,17 @@
 .hp-rule-owner{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border:1px solid #e4e4e4;border-radius:999px;color:#e4e4e4;font-size:13px;font-weight:500;letter-spacing:.02em;white-space:nowrap}
 .hp-rule-source{color:#a8a8a8;font-size:14px;line-height:1.5}
 @media(max-width:900px){.hp-rules-heading{grid-template-columns:1fr;gap:14px}.hp-rule{grid-template-columns:minmax(0,1fr) auto;gap:10px 16px}.hp-rule-source{grid-column:1/-1}}
+
+/* 5. Honest status band ---------------------------------------------------------------------- */
+#compliance>.hp-status{margin-bottom:0}
+.hp-status-columns{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-top:28px;border-top:1px solid #303030}
+.hp-status-columns h3{margin:0 0 6px;font:inherit;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#a8a8a8}
+.hp-status-list{padding:0;list-style:none}
+.hp-status-list li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid #303030}
+.hp-status-list strong{display:block;margin-bottom:4px;color:#f1f1f1;font-size:17px;font-weight:500;letter-spacing:-.01em}
+.hp-status-list p{color:#a8a8a8;font-size:14.5px;line-height:1.55}
+.hp-status-mark{position:relative;width:14px;height:14px;margin-top:5px;border:1px solid #e4e4e4;border-radius:50%}
+.hp-status-list--now .hp-status-mark{background:#e4e4e4}
+.hp-status-list--not .hp-status-mark::after{content:"";position:absolute;left:3px;right:3px;top:6px;height:1px;background:#e4e4e4}
+.hp-status-asof{margin-top:22px!important;color:#a8a8a8;font-size:13px}
+@media(max-width:900px){.hp-status-columns{grid-template-columns:1fr;gap:28px}}
