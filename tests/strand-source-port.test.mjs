@@ -31,7 +31,7 @@ test('Strand assets are the exact supplied poster and dispersion map with safe r
  }
  const html=renderStrandAtmosphere({id:'unsafe"<',duration:900});
  assert.match(html,/data-strand-duration="20"/);assert.ok(!html.includes('id="unsafe"<'));
- assert.ok(!html.includes('<canvas'));assert.match(html,/data-strand-toggle hidden/);
+ assert.ok(!html.includes('<canvas'));/* 1 Dec 2026: no pause control (owner request). */assert.doesNotMatch(html,/data-strand-toggle|<button\b/);
 });
 
 test('Pulse partial source port uses the existing separate Aegis sample and keeps its boundary visible',()=>{
