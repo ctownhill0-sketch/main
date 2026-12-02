@@ -120,3 +120,16 @@
  .hp-ledger-table td{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:4px 0;border:0}
  .hp-ledger-table td::before{content:attr(data-label);color:#a8a8a8;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
  .hp-ledger-status{width:100%;margin-left:0!important}}
+
+/* 3. "Always a person" rules ----------------------------------------------------------------- */
+#about>.hp-rules{margin-bottom:0}
+.hp-rules{margin-top:72px}
+.hp-rules-heading{display:grid;grid-template-columns:1.08fr 1fr;align-items:end;gap:48px;margin-bottom:24px}
+.hp-rules-heading h2{font:inherit;font-size:clamp(1.6rem,2.6vw,2.4rem);font-weight:400;line-height:1.12;letter-spacing:-.03em}
+.hp-rules-heading p{max-width:48ch;color:#b8b8b8;font-size:1rem;line-height:1.55}
+.hp-rules-list{padding:0;list-style:none;border-top:1px solid #303030}
+.hp-rule{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr);align-items:center;gap:24px;padding:20px 0;border-bottom:1px solid #303030}
+.hp-rule-decision{color:#f1f1f1;font-size:19px;letter-spacing:-.015em}
+.hp-rule-owner{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border:1px solid #e4e4e4;border-radius:999px;color:#e4e4e4;font-size:13px;font-weight:500;letter-spacing:.02em;white-space:nowrap}
+.hp-rule-source{color:#a8a8a8;font-size:14px;line-height:1.5}
+@media(max-width:900px){.hp-rules-heading{grid-template-columns:1fr;gap:14px}.hp-rule{grid-template-columns:minmax(0,1fr) auto;gap:10px 16px}.hp-rule-source{grid-column:1/-1}}

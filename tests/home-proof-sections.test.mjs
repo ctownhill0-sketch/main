@@ -123,3 +123,46 @@ test('2. ledger sits directly after the Atlas proof on Home', () => {
   const proofEnd = home.indexOf('</section>', home.indexOf('id="home-working-atlas"'));
   assert.equal(home.indexOf('<section', proofEnd), home.indexOf('<section class="hp hp-ledger" id="home-activity-ledger"'));
 });
+
+import {renderAlwaysAPerson, alwaysAPersonRules} from '../lib/home-proof.mjs';
+import {workforceRoles} from '../content/workflow-samples.mjs';
+import {renderAnalystRoleCards} from '../lib/analyst-role-cards.mjs';
+
+test('3. always a person: four fixed rules quoting the authored analyst boundaries, no toggles', () => {
+  const html = renderAlwaysAPerson();
+  assert.match(html, /<h2 id="home-always-a-person-title">Some decisions never leave people\.<\/h2>/);
+  assert.deepEqual([...html.matchAll(/class="hp-rule-decision">([^<]+)</g)].map(m => m[1]), ['Granting credit', 'Approving a facility', 'Issuing a risk rating', 'Initiating a payment']);
+  assert.equal(count(html, />Always a person</g), 4);
+  for (const rule of alwaysAPersonRules) {
+    const role = workforceRoles.find(r => r.id === rule.role);
+    assert.ok(role.boundary.includes(rule.phrase), `${rule.decision}: the authored boundary must contain "${rule.phrase}"`);
+    assert.ok(html.includes(`“${role.boundary}”`), rule.decision);
+  }
+  assert.doesNotMatch(html, /<(input|button|select)\b|role="switch"|aria-checked|toggle/i, 'fixed rules, not settings');
+  assert.doesNotMatch(html, FORBIDDEN);
+  const about = renderHomeTransformation('about');
+  assert.ok(about.indexOf('data-analyst-role-cards') < about.indexOf('id="home-always-a-person"'));
+  // Card boundaries stay inside each card's closed "Scope and boundary" panel (not visible duplicate text).
+  assert.equal(count(renderAnalystRoleCards(), /<details class="arc-more">/g), 5);
+});
+
+test('style rules: hp- sections and analyst cards use neutral greys only, no gradients, no photo filters', async () => {
+  const hp = await readFile('runtime/home-proof.css', 'utf8');
+  const cards = (await readFile('runtime/analyst-marketing-story.css', 'utf8')).split('/* 1 Dec 2026: Home analyst directions')[1];
+  for (const [name, css] of [['home-proof.css', hp], ['analyst cards', cards]]) {
+    assert.doesNotMatch(css, /gradient\(/, name + ': no gradients');
+    assert.doesNotMatch(css, /(?:^|[;{])\s*filter\s*:/m, name + ': photos keep original pixels (DESIGN.md)');
+    for (const hex of css.match(/#[0-9a-f]{6}\b/gi) || []) {
+      const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+      assert.ok(r === g && g === b, `${name}: ${hex} is not a neutral grey (no accent colours)`);
+    }
+    for (const rgba of css.match(/rgba\((\d+),(\d+),(\d+),/g) || []) { const [r, g, b] = rgba.match(/\d+/g).map(Number); assert.ok(r === g && g === b, name + ': ' + rgba); }
+  }
+  // Text colours: nothing darker than #8F8F8F.
+  // Text colours on the black ground: nothing darker than #8F8F8F. Dark text is allowed only on a light
+  // fill declared in the same rule (the pressed filter: #0B0B0B on #E4E4E4).
+  for (const rule of hp.match(/[^{}]+\{[^{}]*\}/g)) for (const m of rule.matchAll(/(?:^|[;{])\s*color:\s*#([0-9a-f]{6})/gmi)) {
+    const lightFill = /background:\s*#(?:e[0-9a-f]|f[0-9a-f])/i.test(rule);
+    assert.ok(lightFill || parseInt(m[1].slice(0, 2), 16) >= 0x8f, `text colour #${m[1]} is darker than #8F8F8F in ${rule.slice(0, 60)}`);
+  }
+});
