@@ -96,3 +96,27 @@
  .hp-method-strip li{padding-top:0}.hp-method-strip li::before{left:-28px;top:4px}
  .hp-method-follow{flex-direction:column;gap:16px}}
 @media(max-width:680px){.hp-sum{padding-bottom:40px}.hp-sum-line{flex-wrap:wrap}.hp-sum-line{gap:6px 12px}.hp-method-follow dl>div{grid-template-columns:1fr;gap:6px}}
+
+/* 2. Activity ledger ------------------------------------------------------------------------- */
+.hp-ledger-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:18px}
+.hp-ledger-filters[hidden]{display:none}
+.hp-ledger-filters button{min-height:40px;padding:0 16px;border:1px solid #303030;border-radius:999px;background:#111;color:#e4e4e4;font:inherit;font-size:14px;cursor:pointer}
+.hp-ledger-filters button:hover{border-color:#8f8f8f}
+.hp-ledger-filters button[aria-pressed=true]{border-color:#e4e4e4;background:#e4e4e4;color:#0b0b0b}
+.hp-ledger-status{margin-left:auto!important;color:#a8a8a8;font-size:13px}
+.hp-ledger-table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5}
+.hp-ledger-table th{padding:0 14px 12px 0;border-bottom:1px solid #303030;color:#a8a8a8;font-size:12px;font-weight:400;letter-spacing:.08em;text-align:left;text-transform:uppercase}
+.hp-ledger-table td{padding:16px 14px 16px 0;border-bottom:1px solid #303030;color:#b8b8b8;vertical-align:top}
+.hp-ledger-table td:nth-child(1){width:64px;color:#e4e4e4;font-variant-numeric:tabular-nums}
+.hp-ledger-table td:nth-child(2){width:150px;color:#e4e4e4}
+.hp-ledger-table td:nth-child(3){width:230px}
+.hp-ledger-table strong{display:block;color:#f1f1f1;font-weight:500}
+.hp-ledger-table code{display:block;margin-top:2px;color:#a8a8a8;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+.hp-ledger-table tr[hidden]{display:none}
+.hp-ledger-note{margin-top:16px!important;color:#a8a8a8;font-size:13px;line-height:1.5}
+@media(max-width:900px){.hp-ledger-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .hp-ledger-table,.hp-ledger-table tbody,.hp-ledger-table tr,.hp-ledger-table td{display:block;width:auto!important}
+ .hp-ledger-table tr{padding:14px 0;border-bottom:1px solid #303030}
+ .hp-ledger-table td{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:4px 0;border:0}
+ .hp-ledger-table td::before{content:attr(data-label);color:#a8a8a8;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+ .hp-ledger-status{width:100%;margin-left:0!important}}

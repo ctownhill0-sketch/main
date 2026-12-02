@@ -90,3 +90,36 @@ test('4. /atlas keeps the captured-product proof; Home order is flow, proof, vis
   const order = ['id="home-exposure-story"', 'id="home-working-atlas"', 'data-cinematic-products'].map(s => home.indexOf(s));
   assert.ok(order.every(i => i >= 0) && order[0] < order[1] && order[1] < order[2], order.join());
 });
+
+import {renderActivityLedger, ledgerRows} from '../lib/home-proof.mjs';
+
+test('2. activity ledger: real Atlas event names, labelled derived steps, walkthrough figures', async () => {
+  const html = renderActivityLedger();
+  const atlasSource = (await Promise.all(['atlas/src/service.mjs', 'atlas/src/phase2-service.mjs'].map(f => readFile(f, 'utf8')))).join('\n');
+  for (const r of ledgerRows) {
+    if (r.event) assert.ok(atlasSource.includes(`"${r.event}"`), `${r.event} must be an actual Atlas audit action`);
+    else assert.ok(r.derived, `${r.action} needs a derived label`);
+  }
+  assert.deepEqual(ledgerRows.filter(r => !r.event).map(r => r.action), ['Facts extracted', 'Report exported', 'Report replayed · result matches']);
+  assert.equal(count(html, /<tr data-hp-cat=/g), 9);
+  assert.deepEqual([...new Set(ledgerRows.map(r => r.cat))], ['import', 'review', 'calculate', 'export']);
+  assert.equal(count(html, /<th scope="col">/g), 5);
+  assert.match(html, /<th scope="col">Time<\/th><th scope="col">Person<\/th><th scope="col">Action<\/th><th scope="col">Record<\/th><th scope="col">Reason<\/th>/);
+  assert.match(html, /USD 159,000\.00 represented · USD 93,000\.00 counted once/);
+  assert.match(html, /−USD[ \u00a0]66,000\.00/);
+  assert.match(html, /row 3 · preview-schedule-a → preview-position-a/);
+  assert.match(html, /class="hp-synthetic">Synthetic investigation</);
+  assert.match(html, /Synthetic times\./);
+  assert.match(html, /data-hp-ledger-filters hidden>/, 'filters only appear once JS can apply them');
+  assert.deepEqual([...html.matchAll(/data-hp-filter="([a-z]+)"/g)].map(m => m[1]), ['all', 'import', 'review', 'calculate', 'export']);
+  assert.equal(count(html, /<button type="button"/g), 5);
+  assert.doesNotMatch(html, /<tr[^>]*\shidden/, 'without JS every row is visible');
+  assert.match(html, /href="\/atlas#working-atlas">See Atlas activity history/);
+  assert.doesNotMatch(html, FORBIDDEN);
+});
+
+test('2. ledger sits directly after the Atlas proof on Home', () => {
+  const home = renderHomeTransformation('integrations');
+  const proofEnd = home.indexOf('</section>', home.indexOf('id="home-working-atlas"'));
+  assert.equal(home.indexOf('<section', proofEnd), home.indexOf('<section class="hp hp-ledger" id="home-activity-ledger"'));
+});

@@ -22,6 +22,21 @@
     return () => { io.disconnect(); root.classList.remove('hp-flow--animate', 'hp-flow--in'); };
   }]);
 
+  // 2. Activity ledger: without JS every row is shown and the filter group stays hidden.
+  inits.push(['[data-hp-ledger]', root => {
+    const group = root.querySelector('[data-hp-ledger-filters]'), status = root.querySelector('[data-hp-ledger-status]');
+    const buttons = [...root.querySelectorAll('[data-hp-filter]')], rows = [...root.querySelectorAll('tbody tr')];
+    const select = key => {
+      let shown = 0;
+      for (const r of rows) { r.hidden = key !== 'all' && r.dataset.hpCat !== key; if (!r.hidden) shown++; }
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hpFilter === key)));
+      status.textContent = key === 'all' ? `Showing all ${rows.length} events` : `Showing ${shown} of ${rows.length} events`;
+    };
+    const click = ev => { const b = ev.target.closest('[data-hp-filter]'); if (b) select(b.dataset.hpFilter); };
+    group.addEventListener('click', click); group.hidden = false; select('all');
+    return () => { group.removeEventListener('click', click); group.hidden = true; rows.forEach(r => { r.hidden = false; }); };
+  }]);
+
   function scan() {
     for (const [selector, init] of inits) document.querySelectorAll(selector).forEach(root => {
       if (seen.has(root)) return; seen.add(root); disposers.set(root, init(root));
