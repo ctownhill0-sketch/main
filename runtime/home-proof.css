@@ -147,3 +147,27 @@
 .hp-status-list--not .hp-status-mark::after{content:"";position:absolute;left:3px;right:3px;top:6px;height:1px;background:#e4e4e4}
 .hp-status-asof{margin-top:22px!important;color:#a8a8a8;font-size:13px}
 @media(max-width:900px){.hp-status-columns{grid-template-columns:1fr;gap:28px}}
+
+/* 6. Sector tabs ----------------------------------------------------------------------------- */
+#benefits>.hp-sectors{margin-block:0}
+.hp-tablist{display:flex;flex-wrap:wrap;gap:4px 28px;margin-bottom:28px;border-bottom:1px solid #303030}
+.hp-tablist[hidden]{display:none}
+.hp-tablist [role=tab]{min-height:48px;margin-bottom:-1px;padding:0;border:0;border-bottom:1px solid transparent;background:none;color:#a8a8a8;font:inherit;font-size:16px;cursor:pointer}
+.hp-tablist [role=tab]:hover{color:#f1f1f1}
+.hp-tablist [role=tab][aria-selected=true]{color:#f1f1f1;border-bottom-color:#e4e4e4}
+.hp-tablist [role=tab]:focus-visible{outline:2px solid #e4e4e4;outline-offset:4px}
+.hp-sector-panels{display:grid;gap:56px}
+.hp-sectors--tabs .hp-sector-panels{gap:0}
+.hp-sector{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:56px}
+.hp-sector[hidden]{display:none}
+.hp-sector:focus-visible{outline:2px solid #e4e4e4;outline-offset:6px;border-radius:12px}
+.hp-sector-media{aspect-ratio:16/10;overflow:hidden;border-radius:12px;background:#111}
+.hp-sector-photo{display:block;width:100%;height:100%;object-fit:cover}
+.hp-sector-copy{display:grid;align-content:center;gap:14px;min-height:300px}
+.hp-sector-copy h3{font:inherit;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#a8a8a8}
+.hp-sector-question{color:#f1f1f1;font-size:clamp(1.45rem,2.3vw,2.1rem);line-height:1.2;letter-spacing:-.025em}
+.hp-sector-note{color:#a8a8a8;font-size:15px;line-height:1.55}
+.hp-sector-copy .hp-text-link{margin-top:6px;justify-self:start}
+.hp-sectors-all{margin-top:36px}
+@media(max-width:900px){.hp-sector{grid-template-columns:1fr;gap:24px}.hp-sector-copy{min-height:236px;align-content:start}}
+@media(max-width:680px){.hp-sector-copy{min-height:300px}.hp-tablist{flex-wrap:nowrap;overflow-x:auto;gap:22px;scrollbar-width:none}.hp-tablist::-webkit-scrollbar{display:none}.hp-tablist [role=tab]{flex:none}}

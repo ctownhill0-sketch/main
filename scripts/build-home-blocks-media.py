@@ -33,6 +33,14 @@ PHOTOS = [
      'Curved metal panels running in parallel diagonal lines', 'analyst-document'),
     ('analyst-operations', 'references/simplification/augment/assets/fa7bf202.jpg', (.08, 0, .92, 1), (1200, 720),
      'An office floor lit behind glass between concrete columns', 'analyst-operations'),
+    # Home sector tabs (proof sections, 1 Dec 2026): the three unused black-and-white architectural
+    # photographs available. Private Equity and Corporate Finance keep their existing sector photographs.
+    ('sector-private-credit', 'references/five-new/lateral/assets/85adc681.jpg', None, (1400, 800),
+     'Fluted stone columns in deep shadow', 'sector-private-credit'),
+    ('sector-asset-management', 'references/five-new/lateral/assets/04d12f85.jpg', None, (1400, 800),
+     'A quiet dark interior with a single lounge chair', 'sector-asset-management'),
+    ('sector-investment-banking', 'references/five-new/lateral/assets/9cb70df0.jpg', None, (1400, 800),
+     'A curved glass tower framed between two office facades', 'sector-investment-banking'),
 ]
 
 

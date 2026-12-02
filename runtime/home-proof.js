@@ -37,6 +37,26 @@
     return () => { group.removeEventListener('click', click); group.hidden = true; rows.forEach(r => { r.hidden = false; }); };
   }]);
 
+  // 6. Sector tabs: ARIA tabs with automatic activation (Arrow keys, Home, End). Without JS the tablist
+  // stays hidden and every sector panel is shown, each with its own heading.
+  inits.push(['[data-hp-tabs]', root => {
+    const list = root.querySelector('[data-hp-tablist]'), tabs = [...list.querySelectorAll('[role=tab]')];
+    const panels = tabs.map(t => root.querySelector('#' + t.getAttribute('aria-controls')));
+    const select = (i, focus) => {
+      tabs.forEach((t, j) => { const on = i === j; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; panels[j].hidden = !on; });
+      if (focus) tabs[i].focus();
+    };
+    const click = ev => { const t = ev.target.closest('[role=tab]'); if (t) select(tabs.indexOf(t), false); };
+    const key = ev => {
+      const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+      const next = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1}[ev.key];
+      if (next === undefined) return; ev.preventDefault(); select((next + tabs.length) % tabs.length, true);
+    };
+    panels.forEach((p, i) => { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', tabs[i].id); p.tabIndex = 0; });
+    list.addEventListener('click', click); list.addEventListener('keydown', key); list.hidden = false; root.classList.add('hp-sectors--tabs'); select(0, false);
+    return () => { list.removeEventListener('click', click); list.removeEventListener('keydown', key); list.hidden = true; root.classList.remove('hp-sectors--tabs'); panels.forEach(p => { p.hidden = false; p.removeAttribute('role'); p.removeAttribute('tabindex'); }); };
+  }]);
+
   function scan() {
     for (const [selector, init] of inits) document.querySelectorAll(selector).forEach(root => {
       if (seen.has(root)) return; seen.add(root); disposers.set(root, init(root));

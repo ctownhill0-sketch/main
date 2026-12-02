@@ -186,3 +186,36 @@ test('5. what works today: verifiable working/not-yet columns with an as-of date
   const compliance = renderHomeTransformation('compliance');
   assert.ok(compliance.trimEnd().endsWith('</section>') && compliance.lastIndexOf('<section') === compliance.indexOf('id="home-what-works-today"') - 'class="hp hp-status" '.length - '<section '.length);
 });
+
+import {renderSectorTabs, sectorTabs} from '../lib/home-proof.mjs';
+import {productSignatureMedia} from '../lib/refinement-media.mjs';
+
+test('6. sector tabs: five ARIA tabs, authored questions, distinct people-free photos, no-JS fallback', async () => {
+  const html = renderSectorTabs();
+  assert.deepEqual(sectorTabs.map(s => s.name), ['Private Credit', 'Asset Management', 'Private Equity', 'Investment Banking', 'Corporate Finance']);
+  assert.match(html, /<div class="hp-tablist" role="tablist" aria-label="Institution type" data-hp-tablist hidden>/);
+  assert.equal(count(html, /role="tab"/g), 5);
+  for (const [i, s] of sectorTabs.entries()) {
+    assert.match(html, new RegExp(`id="hp-tab-${s.id}" aria-controls="hp-sector-${s.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"`));
+    assert.match(html, new RegExp(`<article class="hp-sector" id="hp-sector-${s.id}"`));
+    assert.match(html, new RegExp(`href="/solutions/${s.id}"`));
+  }
+  assert.doesNotMatch(html, /<article[^>]*\shidden/, 'without JS every sector is visible');
+  const solutions = await readFile('content/industry-solutions.mjs', 'utf8');
+  for (const s of sectorTabs.filter(s => !s.lead)) assert.ok(solutions.includes(`question:'${s.question}'`), s.name);
+  assert.ok((await readFile('content/editorial-pages.mjs', 'utf8')).includes(sectorTabs.find(s => s.lead).question));
+  // Photographs: five distinct sources, none showing people, none repeated anywhere on Home.
+  const sources = sectorTabs.map(s => productSignatureMedia[s.photo].source);
+  assert.equal(new Set(sources).size, 5);
+  for (const s of sectorTabs) assert.doesNotMatch(productSignatureMedia[s.photo].alt, /\b(man|woman|person|people|figure|portrait|face)\b/i, s.name);
+  // Not repeated in the other Home slots rendered here (the browser verifier checks the whole live page).
+  const others = ['integrations', 'about', 'compliance', 'closing'].map(k => renderHomeTransformation(k) || '').join('');
+  for (const s of sectorTabs) for (const r of productSignatureMedia[s.photo].renditions) assert.ok(!others.includes(r.url), `${s.name}: ${r.url} repeats on Home`);
+  assert.doesNotMatch(html, FORBIDDEN);
+});
+
+test('6. Home benefits slot uses the tabs; /solutions keeps its overview', async () => {
+  assert.match(renderHomeTransformation('benefits'), /data-hp-tabs/);
+  const {renderSolutionsOverview} = await import('../lib/transformation-content.mjs');
+  assert.match(renderSolutionsOverview(), /tr-solutions/);
+});

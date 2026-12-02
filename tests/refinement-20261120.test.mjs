@@ -87,7 +87,8 @@ test('Home: retired sections leave no copy behind, and their links survive in th
 
 test('refinement media is an exact allowlist of hashed derivatives of unchanged sources', async () => {
   const entries = Object.entries(refinementMediaFiles);
-  assert.ok(entries.length > 10 && entries.length < 80);
+  // Sanity cap on the allowlist size (raised from 80 on 1 Dec 2026 for the Home sector-tab photographs).
+  assert.ok(entries.length > 10 && entries.length < 100);
   for (const m of Object.values(productSignatureMedia)) {
     assert.equal(sha(await readFile(m.source)), m.sourceSha256, m.source);
     assert.ok(m.alt.length > 12 && /confirm the underlying stock-photo licence/.test(m.licence));
