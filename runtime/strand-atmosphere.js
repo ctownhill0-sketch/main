@@ -219,10 +219,13 @@ const REWIND_AFTER_MS=60*60*1000;
 
 export function createStrandAtmosphere(root){
   const mount=root.querySelector('[data-strand-mount]'),button=root.querySelector('[data-strand-toggle]'),status=root.querySelector('[data-strand-status]');
-  if(!mount||!button||!status)return null;
+  if(!mount||!status)return null;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   let destroyed=false,gl=null,canvas=null,program=null,texture=null,positionBuffer=null,randomBuffer=null,vertex=null,fragment=null,resizeObserver=null,intersectionObserver=null,frame=0,last=0,lastDraw=0,elapsed=0,visible=false,ready=false,generation=0,draws=0,quality=1,slowFrames=0;
-  let wantsMotion=root.dataset.strandAutoplay!=='false'&&!motionPaused();
+  // 1 Dec 2026 (owner): continuous motion with no pause control. Only prefers-reduced-motion stops it;
+  // any pause stored earlier in the visit is cleared. The toggle code below stays inert without a button.
+  rememberPaused(false);
+  let wantsMotion=root.dataset.strandAutoplay!=='false';
   let mouse=0,mouseTarget=0;
   const locations=new Map();
   const diagnostics={frames:0,pointCount:0,geometryBytes:0,bufferWidth:0,bufferHeight:0,drawCpuMs:0,maxDrawCpuMs:0,quality:1,state:'poster'};
@@ -233,8 +236,8 @@ export function createStrandAtmosphere(root){
   function state(value,message=''){
     diagnostics.state=value;root.dataset.strandState=value;if(status.textContent!==message)status.textContent=message;
     // Constant accessible name; aria-pressed reports whether the visitor has paused motion.
-    button.setAttribute('aria-pressed',String(!wantsMotion));button.title=wantsMotion?'Pause background motion':'Resume background motion';
-    button.querySelector('svg').innerHTML=wantsMotion?pauseIcon:playIcon;
+    if(button){button.setAttribute('aria-pressed',String(!wantsMotion));button.title=wantsMotion?'Pause background motion':'Resume background motion';
+    button.querySelector('svg').innerHTML=wantsMotion?pauseIcon:playIcon;}
   }
   function cancel(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;lastDraw=0;}
   function releaseGPU(){
@@ -243,7 +246,7 @@ export function createStrandAtmosphere(root){
     if(gl&&!gl.isContextLost()){if(positionBuffer)gl.deleteBuffer(positionBuffer);if(randomBuffer)gl.deleteBuffer(randomBuffer);if(texture)gl.deleteTexture(texture);if(program)gl.deleteProgram(program);if(vertex)gl.deleteShader(vertex);if(fragment)gl.deleteShader(fragment);gl.getExtension('WEBGL_lose_context')?.loseContext();}
     canvas?.remove();canvas=null;gl=null;program=null;texture=null;positionBuffer=null;randomBuffer=null;vertex=null;fragment=null;ready=false;locations.clear();delete root.dataset.strandRendered;
   }
-  function fallback(message='Still artwork shown.'){releaseGPU();button.hidden=true;state(reduced.matches?'reduced':'fallback',message);}
+  function fallback(message='Still artwork shown.'){releaseGPU();if(button)button.hidden=true;state(reduced.matches?'reduced':'fallback',message);}
   function compile(type,source){const shader=gl.createShader(type);if(!shader)throw Error('Shader allocation unavailable');gl.shaderSource(shader,source);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){gl.deleteShader(shader);throw Error('Shader compilation unavailable');}return shader;}
   function resize(){
     if(!gl||!canvas||destroyed)return;
@@ -276,8 +279,8 @@ export function createStrandAtmosphere(root){
   }
   function reconcile(){
     cancel();if(destroyed||!ready)return;
-    if(reduced.matches){button.hidden=true;state('reduced','Still artwork shown. Reduced motion is enabled.');return;}
-    button.hidden=false;
+    if(reduced.matches){if(button)button.hidden=true;state('reduced','Still artwork shown. Reduced motion is enabled.');return;}
+    if(button)button.hidden=false;
     if(wantsMotion&&visible&&document.visibilityState==='visible'){state('moving');frame=requestAnimationFrame(tick);return;}
     if(elapsed>REWIND_AFTER_MS)elapsed=0;
     state(wantsMotion?'idle':'paused',wantsMotion?'':'Background motion paused.');
@@ -287,7 +290,7 @@ export function createStrandAtmosphere(root){
   function visibility(){reconcile();}
   function pointer(event){if(ready&&visible&&wantsMotion&&event.pointerType!=='touch')mouseTarget+=Math.max(-100,Math.min(100,event.movementX||0))*.001;}
   function toggle(){if(!ready||reduced.matches)return;wantsMotion=!wantsMotion;rememberPaused(!wantsMotion);reconcile();}
-  function preference(){if(destroyed)return;if(!gl)initialize();else{if(!reduced.matches)wantsMotion=!motionPaused();reconcile();}}
+  function preference(){if(destroyed)return;if(!gl)initialize();else{if(!reduced.matches)wantsMotion=root.dataset.strandAutoplay!=='false';reconcile();}}
   async function initialize(){
     if(destroyed||gl)return;
     const session=++generation;
@@ -316,9 +319,9 @@ export function createStrandAtmosphere(root){
       reconcile();
     }catch(error){if(!destroyed&&session===generation){diagnostics.reason=String(error?.message||error);fallback('Still artwork shown.');}}
   }
-  button.addEventListener('click',toggle);root.addEventListener('pointermove',pointer,{passive:true});document.addEventListener('visibilitychange',visibility);reduced.addEventListener('change',preference);
+  button?.addEventListener('click',toggle);root.addEventListener('pointermove',pointer,{passive:true});document.addEventListener('visibilitychange',visibility);reduced.addEventListener('change',preference);
   root.dataset.strandReady='true';state(diagnostics.state);initialize();
-  return {destroy(){if(destroyed)return;destroyed=true;releaseGPU();button.hidden=true;button.removeEventListener('click',toggle);root.removeEventListener('pointermove',pointer);document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',preference);delete root.dataset.strandReady;state('disposed');},diagnostics};
+  return {destroy(){if(destroyed)return;destroyed=true;releaseGPU();if(button){button.hidden=true;button.removeEventListener('click',toggle);}root.removeEventListener('pointermove',pointer);document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',preference);delete root.dataset.strandReady;state('disposed');},diagnostics};
 }
 
 const mounted=new Map();

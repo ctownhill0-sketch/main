@@ -6,15 +6,20 @@ import {renderStrandAtmosphere} from '../lib/strand-atmosphere.mjs';
 const controller = await readFile(new URL('../runtime/strand-atmosphere.js', import.meta.url), 'utf8');
 const css = await readFile(new URL('../runtime/strand-atmosphere.css', import.meta.url), 'utf8');
 
-test('atmosphere pause control is an unobtrusive icon button with an accessible name', () => {
+// 1 Dec 2026 (owner): the background always moves; there is no pause control. Reduced motion still
+// receives a still frame (checked by scripts/verify-atmosphere.mjs).
+test('atmosphere has no pause control and always starts in motion', () => {
   const html = renderStrandAtmosphere({id: 'home-atmosphere'});
-  const button = html.match(/<button[^>]*data-strand-toggle[^>]*>[\s\S]*?<\/button>/)[0];
-  assert.match(button, /aria-label="Pause background motion"/);
-  assert.match(button, /aria-pressed="false"/);
-  assert.doesNotMatch(button, /<span>/, 'no visible text label inside the control');
+  assert.doesNotMatch(html, /<button\b|data-strand-toggle|Pause background motion/);
   assert.doesNotMatch(html, /Play atmosphere|Replay atmosphere/);
-  const rule = css.match(/\.strand-atmosphere__control\{[^}]*\}/)[0];
-  assert.match(rule, /width:32px/); assert.match(rule, /height:32px/);
+  assert.match(controller, /let wantsMotion=root\.dataset\.strandAutoplay!=='false';/);
+  assert.doesNotMatch(controller, /wantsMotion=[^;]*motionPaused\(\)/, 'a stored pause must not stop motion');
+  assert.match(controller, /rememberPaused\(false\)/, 'any pause stored earlier in the visit is cleared');
+});
+
+test('reduced motion still stops the atmosphere', () => {
+  assert.match(controller, /prefers-reduced-motion: reduce/);
+  assert.match(controller, /if\(reduced\.matches\)\{[^}]*state\('reduced'/);
 });
 
 test('atmosphere motion is continuous rather than a finite cycle', () => {
@@ -28,8 +33,3 @@ test('atmosphere remounts after back/forward cache restoration', () => {
   assert.doesNotMatch(controller, /addEventListener\('pagehide',[^;]*\{once:true\}/);
 });
 
-test('atmosphere pause choice persists for the visit with guarded storage', () => {
-  assert.match(controller, /stoneward:background-motion/);
-  assert.match(controller, /try\{[^}]*sessionStorage/);
-  assert.doesNotMatch(controller, /localStorage/, 'a pause must not outlive the visit');
-});

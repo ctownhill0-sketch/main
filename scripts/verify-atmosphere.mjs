@@ -52,23 +52,18 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
   await page.waitForTimeout(1500);
   let s = await read(page);
   check(`${width} autoplays on load`, s?.state === 'moving' && s.rendered, s);
-  check(`${width} control is small and icon-only`, s?.button?.visible && s.button.w <= 40 && s.button.h <= 40 && s.button.visibleText === '' && /pause/i.test(s.button.name), s?.button);
+  // 1 Dec 2026 (owner): the background always moves; there is no pause control.
+  check(`${width} has no pause control`, s?.button === null, s?.button);
   await page.waitForTimeout(13500);
   const f1 = (await read(page)).frames; await page.waitForTimeout(1000); s = await read(page);
   check(`${width} still moving after 15s (continuous)`, s.state === 'moving' && s.frames > f1, {state: s.state, f1, f2: s.frames});
   const share = await fieldShare(page, `${out}/home-${width}-15s.png`);
   check(`${width} particle field is perceptibly visible`, share >= MIN_SHARE[width], {share, min: MIN_SHARE[width]});
-  // Pause persists through navigation.
-  // Keyboard operation: focus the control and press Space.
-  await page.focus('#home-atmosphere [data-strand-toggle]'); await page.keyboard.press('Space');
-  const k1 = (await read(page)).frames; await page.waitForTimeout(600); s = await read(page);
-  check(`${width} keyboard pause stops motion (constant name, aria-pressed=true)`, s.state === 'paused' && s.frames === k1 && s.button.pressed === 'true' && s.button.name === 'Pause background motion', s);
-  await page.goto(base + '/atlas', {waitUntil: 'load'}); await page.goto(base + '/', {waitUntil: 'load'}); await page.waitForTimeout(1200);
-  s = await read(page);
-  check(`${width} pause remembered after navigation`, s.state === 'paused' && s.button.pressed === 'true', s);
-  await page.click('#home-atmosphere [data-strand-toggle]'); await page.waitForTimeout(600);
-  s = await read(page);
-  check(`${width} resume restarts motion`, s.state === 'moving' && s.button.pressed === 'false', s);
+  // A pause stored earlier in the visit (before the control was removed) no longer stops motion.
+  await page.evaluate(() => sessionStorage.setItem('stoneward:background-motion', 'paused'));
+  await page.goto(base + '/atlas', {waitUntil: 'load'}); await page.goto(base + '/', {waitUntil: 'load'}); await page.waitForTimeout(1500);
+  const n1 = (await read(page)).frames; await page.waitForTimeout(800); s = await read(page);
+  check(`${width} still moving after navigation, ignoring any stored pause`, s.state === 'moving' && s.frames > n1, s);
   // Real back navigation.
   await page.goto(base + '/atlas', {waitUntil: 'load'}); await page.goBack({waitUntil: 'load'}); await page.waitForTimeout(1500);
   const b1 = (await read(page)).frames; await page.waitForTimeout(800); s = await read(page);
@@ -92,7 +87,7 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
   const {ctx, page} = await context(1440, 900, 'reduce');
   await page.goto(base + '/', {waitUntil: 'load'}); await page.waitForTimeout(1500);
   const a = await read(page); await page.waitForTimeout(1500); const b = await read(page);
-  check('reduced motion: still field shown, no continuous frames, no pause control', b.state === 'reduced' && b.frames === a.frames && !b.button.visible, b);
+  check('reduced motion: still field shown, no continuous frames, no pause control', b.state === 'reduced' && b.frames === a.frames && b.button === null, b);
   await page.screenshot({path: `${out}/home-1440-reduced.png`});
   await ctx.close();
 }
