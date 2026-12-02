@@ -1,4 +1,4 @@
-import test from 'node:test';
+import test from './helpers/test-with-references.mjs';
 import assert from 'node:assert/strict';
 import {publicRoutes, renderPage} from '../lib/public-site.mjs';
 import {marketingAssets} from '../lib/marketing-assets.mjs';

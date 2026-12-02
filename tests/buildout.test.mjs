@@ -1,3 +1,4 @@
+import {siteOrigin} from './helpers/server.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -7,7 +8,7 @@ import { publicRoutes as authoredRoutes } from '../lib/public-site.mjs';
 
 // HTTP integration checks for the public buildout. The owner-controlled local
 // server must already be running; these tests never start or stop a process.
-const origin = process.env.STONEWARD_TEST_ORIGIN || 'http://127.0.0.1:3000';
+const origin = await siteOrigin();
 const publicRoutes = ['/', ...authoredRoutes];
 const nativeRoutes = authoredRoutes.filter(route=>!['/contact','/privacy-policy'].includes(route));
 

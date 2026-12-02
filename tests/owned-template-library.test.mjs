@@ -1,4 +1,4 @@
-import test from 'node:test';
+import test from './helpers/test-with-references.mjs';
 import assert from 'node:assert/strict';
 import{readFile}from'node:fs/promises';
 import{createHash}from'node:crypto';

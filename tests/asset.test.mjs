@@ -1,9 +1,10 @@
+import {siteOrigin} from './helpers/server.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 
 // HTTP integration checks. `npm test` (scripts/test.mjs) starts and stops the site and sets STONEWARD_TEST_ORIGIN.
-const origin = process.env.STONEWARD_TEST_ORIGIN || 'http://127.0.0.1:3000';
+const origin = await siteOrigin();
 
 test('the original route statuses remain correct across the source renderer and authored public pages', async () => {
   for (const [route, status] of [['/', 200], ['/contact', 200], ['/privacy-policy', 200], ['/404', 404]]) {

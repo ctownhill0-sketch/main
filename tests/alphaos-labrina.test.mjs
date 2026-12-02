@@ -1,4 +1,4 @@
-import test from'node:test';import assert from'node:assert/strict';
+import test from'./helpers/test-with-references.mjs';import assert from'node:assert/strict';
 import{renderAlphaDirectory,renderAlphaContact,renderAlphaVision,renderLabrinaQualification}from'../lib/alphaos-labrina.mjs';
 import{integrationDirections}from'../content/institutional-pages.mjs';
 import{fiveNewAssets,fiveNewPageAssets}from'../lib/five-new-assets.mjs';

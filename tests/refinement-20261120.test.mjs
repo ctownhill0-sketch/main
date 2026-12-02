@@ -1,3 +1,4 @@
+import {siteOrigin} from './helpers/server.mjs';
 // Refinement pass, 20 November 2026: product signatures, Home pacing and responsive imagery.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,7 +13,7 @@ import {renderPlatformProcess} from '../lib/platform-marketing.mjs';
 import {aegisAlerts, capitalWaterfall, getMeridianNetwork, nexusLayers, nexusProducts} from '../content/product-samples.mjs';
 
 const sha = b => createHash('sha256').update(b).digest('hex');
-const origin = process.env.STONEWARD_ORIGIN || 'http://127.0.0.1:3000';
+const origin = await siteOrigin();
 const four = ['nexus', 'aegis', 'strata', 'meridian'];
 const firstImg = html => (html.match(/<img[^>]+src="([^"]+)"/) || [])[1];
 

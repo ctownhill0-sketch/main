@@ -1,3 +1,4 @@
+import {siteOrigin} from './helpers/server.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chromium} from '@playwright/test';
@@ -6,7 +7,7 @@ import {libraryMedia} from '../lib/library-media.mjs';
 // Visual/motion pass (19 Nov 2026): runtime/branding.js replaced the alt text of every image
 // outside two legacy paths with a generic template disclaimer, wiping the authored,
 // descriptive alt text of native modules (/template-assets/, /library-media/).
-const origin = process.env.STONEWARD_ORIGIN || 'http://127.0.0.1:3000';
+const origin = await siteOrigin();
 
 test('authored alt text survives the branding script on native modules', async () => {
   const browser = await chromium.launch();

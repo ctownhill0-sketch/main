@@ -1,3 +1,4 @@
+import {siteOrigin} from './helpers/server.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile, stat} from 'node:fs/promises';
@@ -10,7 +11,7 @@ import {renderProductJourney} from '../lib/product-journeys.mjs';
 // Focusbrand) replace the most repeated architecture. Only optimised derivatives of the
 // selected files ship; every entry records its exact source file and hashes.
 const sha = b => createHash('sha256').update(b).digest('hex');
-const origin = process.env.STONEWARD_ORIGIN || 'http://127.0.0.1:3000';
+const origin = await siteOrigin();
 
 test('library media is an exact allowlist of optimised derivatives with provenance', async () => {
   const entries = Object.entries(libraryMedia);
